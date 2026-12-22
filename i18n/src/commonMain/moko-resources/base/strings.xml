@@ -1101,6 +1101,16 @@
     <string name="about_mangaplus_summary">Official Shueisha releases, read on the MANGA Plus site. The list comes from MangaDex. No affiliation with Shueisha.</string>
     <string name="about_namicomi">Built-in source: NamiComi</string>
     <string name="about_namicomi_summary">Comics published by their creators, read on the NamiComi site. The list comes from MangaDex. No affiliation with NamiComi.</string>
+    <string name="ext_pack_title">Portuguese sources</string>
+    <string name="ext_pack_message">Adds the Project Nox Mangá store and installs up to %1$d extensions in Portuguese, without the 18+ ones. They are made by other people and most open unofficial sites.</string>
+    <string name="ext_pack_include_mixed">Include mixed sources, which have some 18+ titles</string>
+    <string name="ext_pack_preparing">Reading the store…</string>
+    <string name="ext_pack_progress">Installing %1$d of %2$d. Keep the app open.</string>
+    <string name="ext_pack_finished">Extensions installed: %1$d. The sources are in the Sources tab.</string>
+    <string name="ext_pack_nothing_to_install">Everything is already installed.</string>
+    <string name="ext_pack_failed">Couldn\'t install: %1$s</string>
+    <string name="ext_pack_unavailable">Couldn\'t open the extension store. Check your connection and try again.</string>
+    <string name="ext_pack_hide">Hide</string>
     <string name="crash_screen_description_logs">%s ran into an unexpected error. Save the crash logs and send them to whoever gave you the app.</string>
     <string name="onboarding_guides_mangadex">New to %s? MangaDex is ready to use: open the Browse tab and pick a manga.</string>
 </resources>

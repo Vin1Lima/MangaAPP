@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mangaapp.extension.ExtensionPackInstaller
 import tachiyomi.i18n.MR
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -49,7 +50,10 @@ class ExtensionsViewModel(
     private val extensionManager: ExtensionManager,
     private val getExtensions: GetExtensionsByType,
     private val context: Context,
+    private val extensionPackInstaller: ExtensionPackInstaller,
 ) : ViewModel() {
+
+    val extensionPackState = extensionPackInstaller.state
 
     private val currentDownloads = MutableStateFlow<Map<String, InstallStep>>(hashMapOf())
 
@@ -180,6 +184,10 @@ class ExtensionsViewModel(
             extensionManager.installExtension(extension).collectToInstallUpdate(extension)
         }
     }
+
+    fun installExtensionPack(includeMixed: Boolean) = extensionPackInstaller.install(includeMixed)
+
+    fun resetExtensionPack() = extensionPackInstaller.reset()
 
     fun updateExtension(extension: Extension.Installed) {
         viewModelScope.launch(Dispatchers.IO) {

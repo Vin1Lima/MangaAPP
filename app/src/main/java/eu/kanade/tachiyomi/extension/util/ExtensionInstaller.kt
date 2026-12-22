@@ -56,11 +56,11 @@ class ExtensionInstaller(
      * step in the installation process.
      *
      * @param extension The listing to install, whose apk must be signed with its store's key.
-     * @param isUpdateForPrivatelyInstalled If this is an update for a privately installed extension
+     * @param privately Whether to install it inside the app, as updates of privately installed extensions need
      */
     fun downloadAndInstall(
         extension: Extension.Available,
-        isUpdateForPrivatelyInstalled: Boolean = false,
+        privately: Boolean = false,
     ): Flow<InstallStep> {
         val downloadId = extension.pkgName.hashCode().toLong()
         cancelInstall(extension.pkgName)
@@ -97,7 +97,7 @@ class ExtensionInstaller(
 
                 ensureActive()
                 step.value = InstallStep.Installing
-                installApk(downloadId, tmpFile, packageInfo, isUpdateForPrivatelyInstalled)
+                installApk(downloadId, tmpFile, packageInfo, privately)
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 logcat(LogPriority.INFO, e)
@@ -120,15 +120,15 @@ class ExtensionInstaller(
      *
      * @param tempFile The file of the extension to install. Delete after use.
      * @param packageInfo The package info already read from [tempFile].
-     * @param isUpdateForPrivatelyInstalled If this install is an update for a privately installed extension
+     * @param privately Whether to install it inside the app
      */
     private fun installApk(
         downloadId: Long,
         tempFile: File,
         packageInfo: PackageInfo,
-        isUpdateForPrivatelyInstalled: Boolean = false,
+        privately: Boolean = false,
     ) {
-        if (isUpdateForPrivatelyInstalled) {
+        if (privately) {
             installApkPrivately(downloadId, tempFile, packageInfo)
             return
         }

@@ -268,9 +268,10 @@ class ExtensionManager(
      * unsubscribed before its completion.
      *
      * @param extension The extension to be installed.
+     * @param privately Whether to keep it inside the app, whatever installer the user chose.
      */
-    fun installExtension(extension: Extension.Available): Flow<InstallStep> {
-        return installer.downloadAndInstall(extension)
+    fun installExtension(extension: Extension.Available, privately: Boolean = false): Flow<InstallStep> {
+        return installer.downloadAndInstall(extension, privately)
     }
 
     /**

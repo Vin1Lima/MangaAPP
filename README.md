@@ -3,7 +3,7 @@
 Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](https://github.com/mihonapp/mihon), o sucessor do Tachiyomi.
 
 <p>
-  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.2.0/MangaAPP-1.2.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
+  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.3.0/MangaAPP-1.3.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
 </p>
 
 Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. As outras versões ficam em [Releases](https://github.com/Vin1Lima/MangaAPP/releases).
@@ -16,7 +16,7 @@ Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. A
 - Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
 - Backup e restauração
 - Atualização pelo próprio app
-- Aceita extensões do Tachiyomi e do Mihon
+- Aceita extensões do Tachiyomi e do Mihon, com um botão que instala de uma vez as fontes em português (sem as +18)
 
 ## Compilar
 Requer JDK 17 ou mais novo e o Android SDK (`ANDROID_HOME`).
@@ -57,6 +57,7 @@ Guarde uma cópia da chave e da senha fora do computador. Sem elas, não dá mai
 - `app/src/main/java/mangaapp/source/mangaplus`: fonte MANGA Plus
 - `app/src/main/java/mangaapp/source/namicomi`: fonte NamiComi
 - `app/src/main/java/mangaapp/source/officialsite`: parte comum das fontes lidas no site oficial
+- `app/src/main/java/mangaapp/extension`: instalador das fontes em português (a lista fica em `ExtensionPack.kt`)
 - `app/src/main/java/eu/kanade/presentation/theme/colorscheme/TachiyomiColorScheme.kt`: cores do tema padrão
 - `docs/superpowers/specs`: decisões do projeto
 

@@ -89,6 +89,7 @@ fun ExtensionScreen(
     onOpenExtension: (Extension.Loaded) -> Unit,
     onClickUpdateAll: () -> Unit,
     onRefresh: () -> Unit,
+    onClickExtensionPack: () -> Unit,
 ) {
     val navigator = LocalNavigator.currentOrThrow
 
@@ -109,6 +110,11 @@ fun ExtensionScreen(
                     stringRes = msg,
                     modifier = Modifier.padding(contentPadding),
                     actions = listOf(
+                        EmptyScreenAction(
+                            stringRes = MR.strings.ext_pack_title,
+                            icon = MaterialSymbols.Rounded.Download,
+                            onClick = onClickExtensionPack,
+                        ),
                         EmptyScreenAction(
                             stringRes = MR.strings.extensionStores,
                             icon = MaterialSymbols.Rounded.Settings,

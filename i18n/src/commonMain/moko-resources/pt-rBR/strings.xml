@@ -981,6 +981,16 @@
     <string name="refresh_tracker_error">Erro ao atualizar %1$s: %2$s</string>
     <string name="pref_redact_sensitive_headers">Ocultar cabeçalhos sensíveis</string>
     <string name="pref_redact_sensitive_headers_summary">Oculta certos valores sensíveis nos registros. Mantenha ativado para sua segurança ao compartilhar registros.</string>
+    <string name="ext_pack_title">Fontes em português</string>
+    <string name="ext_pack_message">Adiciona a loja Project Nox Mangá e instala até %1$d extensões em português, sem as +18. Elas são feitas por terceiros, e a maioria abre sites não oficiais.</string>
+    <string name="ext_pack_include_mixed">Incluir fontes mistas, que têm algumas obras +18</string>
+    <string name="ext_pack_preparing">Lendo a loja…</string>
+    <string name="ext_pack_progress">Instalando %1$d de %2$d. Deixe o app aberto.</string>
+    <string name="ext_pack_finished">Extensões instaladas: %1$d. As fontes estão na aba Fontes.</string>
+    <string name="ext_pack_nothing_to_install">Já está tudo instalado.</string>
+    <string name="ext_pack_failed">Não deu para instalar: %1$s</string>
+    <string name="ext_pack_unavailable">Não deu para abrir a loja de extensões. Confira a internet e tente de novo.</string>
+    <string name="ext_pack_hide">Ocultar</string>
     <string name="crash_screen_description_logs">%s teve um erro inesperado. Salve os registros de travamento e envie para quem te passou o app.</string>
     <string name="onboarding_guides_mangadex">Novo no %s? O MangaDex já vem pronto para usar: abra a aba Navegar e escolha um mangá.</string>
 </resources>

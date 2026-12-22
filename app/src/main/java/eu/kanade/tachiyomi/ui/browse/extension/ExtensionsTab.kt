@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,6 +22,9 @@ import eu.kanade.tachiyomi.extension.model.Extension
 import eu.kanade.tachiyomi.ui.browse.extension.details.ExtensionDetailsScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
+import mangaapp.extension.ExtensionPackDialog
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Download
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -33,12 +37,18 @@ fun extensionsTab(
 
     val updatesCount by extensionsViewModel.updatesCount.collectAsStateWithLifecycle()
     var privateExtensionToUninstall by remember { mutableStateOf<Extension.Installed?>(null) }
+    var showExtensionPack by rememberSaveable { mutableStateOf(false) }
 
     return TabContent(
         titleRes = MR.strings.label_extensions,
         badgeNumber = updatesCount.takeIf { it > 0 },
         searchEnabled = true,
         actions = listOf(
+            AppBar.Action(
+                title = stringResource(MR.strings.ext_pack_title),
+                icon = MaterialSymbols.Rounded.Download,
+                onClick = { showExtensionPack = true },
+            ),
             AppBar.OverflowAction(
                 title = stringResource(MR.strings.action_filter),
                 onClick = { navigator.push(ExtensionFilterScreen()) },
@@ -90,7 +100,20 @@ fun extensionsTab(
                 onUninstallExtension = { extensionsViewModel.uninstallExtension(it) },
                 onUpdateExtension = extensionsViewModel::updateExtension,
                 onRefresh = extensionsViewModel::findAvailableExtensions,
+                onClickExtensionPack = { showExtensionPack = true },
             )
+
+            if (showExtensionPack) {
+                val packState by extensionsViewModel.extensionPackState.collectAsStateWithLifecycle()
+                ExtensionPackDialog(
+                    state = packState,
+                    onInstall = extensionsViewModel::installExtensionPack,
+                    onDismissRequest = {
+                        showExtensionPack = false
+                        extensionsViewModel.resetExtensionPack()
+                    },
+                )
+            }
 
             privateExtensionToUninstall?.let { extension ->
                 ExtensionUninstallConfirmation(
