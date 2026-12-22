@@ -1,0 +1,726 @@
+{
+ "result": "ok",
+ "response": "collection",
+ "data": [
+  {
+   "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+   "type": "manga",
+   "attributes": {
+    "title": {
+     "ko-ro": "Na Honjaman Level-Up"
+    },
+    "altTitles": [
+     {
+      "en": "Solo Leveling"
+     },
+     {
+      "en": "I level up alone"
+     },
+     {
+      "en": "I am the only the one who levels up"
+     },
+     {
+      "en": "I Alone Level-Up"
+     },
+     {
+      "pt-br": "Jogador solo"
+     },
+     {
+      "pt-br": "Upando sozinho"
+     },
+     {
+      "en": "Only I Level up"
+     }
+    ],
+    "description": {
+     "en": "10 years ago, after “the Gate” that connected the real world",
+     "pt-br": "Dez anos atrás, depois do \"Portal\" que conecta o mundo real "
+    },
+    "isLocked": true,
+    "links": {
+     "al": "105398",
+     "ap": "solo-leveling",
+     "kt": "54114",
+     "mu": "6z1uqw7",
+     "mal": "121496",
+     "raw": "https://page.kakao.com/content/50866481"
+    },
+    "officialLinks": null,
+    "originalLanguage": "ko",
+    "lastVolume": "3",
+    "lastChapter": "200",
+    "publicationDemographic": null,
+    "status": "completed",
+    "year": 2018,
+    "contentRating": "safe",
+    "tags": [
+     {
+      "id": "0a39b5a1-b235-4886-a747-1d05d216532d",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Award Winning"
+       },
+       "description": {},
+       "group": "format",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "36fd93ea-e8b8-445e-b836-358f02b3d33d",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Monsters"
+       },
+       "description": {},
+       "group": "theme",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "391b0423-d847-456f-aff0-8b0cfc03066b",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Action"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "3e2b8dae-350e-4ab8-a8ce-016e844b9f0d",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Long Strip"
+       },
+       "description": {},
+       "group": "format",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "87cc87cd-a395-47af-b27a-93258283bbc6",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Adventure"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "a1f53773-c69a-4ce5-8cab-fffcd90b1565",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Magic"
+       },
+       "description": {},
+       "group": "theme",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "b9af3a63-f058-46de-a9a0-e0c13906197a",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Drama"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "cdc58593-87dd-415e-bbc0-2ec27bf404cc",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Fantasy"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "e197df38-d0e7-43b5-9b09-2842d0c326dd",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Web Comic"
+       },
+       "description": {},
+       "group": "format",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "eabc5b4c-6aff-42f3-b657-3e90cbd00b75",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Supernatural"
+       },
+       "description": {},
+       "group": "theme",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "f4122d1c-3b44-44d0-9936-ff7502c39ad3",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Adaptation"
+       },
+       "description": {},
+       "group": "format",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "f5ba408b-0e7a-484d-8d49-4e9125ac96de",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Full Color"
+       },
+       "description": {},
+       "group": "format",
+       "version": 1
+      },
+      "relationships": []
+     }
+    ],
+    "state": "published",
+    "chapterNumbersResetOnNewVolume": false,
+    "createdAt": "2019-08-25T10:51:55+00:00",
+    "updatedAt": "2025-12-26T14:07:52+00:00",
+    "version": 112,
+    "availableTranslatedLanguages": [
+     "ka",
+     "ru",
+     "it",
+     "vi",
+     "en",
+     "hu",
+     "lt",
+     "tr",
+     "es-la",
+     "ms",
+     "id",
+     "pt-br",
+     "hi",
+     "ro",
+     "he",
+     "fr",
+     "fa",
+     "ar",
+     "es",
+     "de",
+     "pl",
+     "nl",
+     "kk",
+     "cs",
+     "sv",
+     "ta",
+     "te",
+     "sr",
+     "tl",
+     "el",
+     "bn",
+     "my"
+    ],
+    "latestUploadedChapter": "82625848-f46c-4a7d-b07e-f276dc575492"
+   },
+   "relationships": [
+    {
+     "id": "5671fb47-ebdd-450f-9d7d-347353a926ae",
+     "type": "author",
+     "attributes": {
+      "name": "h-goon (현군)",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-12-07T09:39:13+00:00",
+      "updatedAt": "2023-10-23T14:16:38+00:00",
+      "version": 2
+     }
+    },
+    {
+     "id": "820b13ef-dc7d-42b1-999a-65393b8b4040",
+     "type": "author",
+     "attributes": {
+      "name": "Chugong (추공)",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-04-19T21:59:45+00:00",
+      "updatedAt": "2022-02-23T21:42:20+00:00",
+      "version": 2
+     }
+    },
+    {
+     "id": "f7a59e4f-2b0c-45dc-b30e-949c8c3f0ad2",
+     "type": "author",
+     "attributes": {
+      "name": "Gi So-Ryeong (기소령)",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-12-08T15:05:46+00:00",
+      "updatedAt": "2024-12-24T13:14:06+00:00",
+      "version": 5
+     }
+    },
+    {
+     "id": "50200613-ef62-4ec8-b879-6d9ecd022e66",
+     "type": "artist",
+     "attributes": {
+      "name": "REDICE Studio (레드아이스 스튜디오)",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-04-19T21:59:45+00:00",
+      "updatedAt": "2023-11-21T20:10:23+00:00",
+      "version": 10
+     }
+    },
+    {
+     "id": "86f43f7f-7f32-4ecb-8dd9-7cd2ae16932b",
+     "type": "artist",
+     "attributes": {
+      "name": "Jang Sung-Rak (장성락)",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-04-19T21:59:45+00:00",
+      "updatedAt": "2023-10-23T14:23:40+00:00",
+      "version": 5
+     }
+    },
+    {
+     "id": "e6583e52-1125-4c50-8db4-e8d6cf3fb144",
+     "type": "cover_art",
+     "attributes": {
+      "fileName": "e90bdc47-c8b9-4df7-b2c0-17641b645ee1.jpg",
+      "description": "",
+      "volume": "4",
+      "locale": "ko",
+      "createdAt": "2023-04-20T17:37:25+00:00",
+      "updatedAt": "2023-04-20T17:37:25+00:00",
+      "version": 1
+     }
+    },
+    {
+     "id": "0e88ed2f-5a70-454c-b189-a115700e7a4f",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "685383ff-58e1-4739-873e-dfddaa87a7dd",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "83ff1ad8-7ec5-4134-a8a1-40f1b37a4cc7",
+     "type": "manga",
+     "related": "side_story"
+    },
+    {
+     "id": "ade0306c-f4b6-4890-9edb-1ddf04df2039",
+     "type": "manga",
+     "related": "sequel"
+    },
+    {
+     "id": "c3ea5ce6-f659-4fe9-95b6-520cec9fcb13",
+     "type": "manga",
+     "related": "sequel"
+    },
+    {
+     "id": "d6c1f26b-095a-411e-ae8f-faca5c39538a",
+     "type": "manga",
+     "related": "alternate_version"
+    },
+    {
+     "id": "f2c9a1fa-790d-4582-b141-3fabac41485a",
+     "type": "manga",
+     "related": "doujinshi"
+    }
+   ]
+  },
+  {
+   "id": "aa6c76f7-5f5f-46b6-a800-911145f81b9b",
+   "type": "manga",
+   "attributes": {
+    "title": {
+     "ja-ro": "Sono Bisque Doll wa Koi o Suru"
+    },
+    "altTitles": [
+     {
+      "en": "My Dress-Up Darling"
+     },
+     {
+      "en": "The Bisque Doll Falls In Love"
+     },
+     {
+      "en": "The Bisque Doll Is Falling In Love"
+     },
+     {
+      "pt-br": "Minha Adorável Cosplayer"
+     }
+    ],
+    "description": {
+     "en": "Wakana Gojou is a fifteen year old high-school boy who was s",
+     "pt-br": "Wakana Gojou é um garoto de quinze anos que foi socialmente "
+    },
+    "isLocked": true,
+    "links": {
+     "al": "101583",
+     "ap": "my-dress-up-darling",
+     "bw": "series/181406/list",
+     "kt": "41006",
+     "mu": "6er8uim",
+     "amz": "https://www.amazon.co.jp/dp/B07L1BZQPL",
+     "cdj": "https://www.cdjapan.co.jp/product/NEOBK-2283733",
+     "ebj": "https://ebookjapan.yahoo.co.jp/books/511186",
+     "mal": "112268",
+     "raw": "https://magazine.jp.square-enix.com/yg/introduction/sonobisque",
+     "engtl": "https://global.manga-up.com/manga/113"
+    },
+    "officialLinks": null,
+    "originalLanguage": "ja",
+    "lastVolume": "15",
+    "lastChapter": "115",
+    "publicationDemographic": "seinen",
+    "status": "completed",
+    "year": 2018,
+    "contentRating": "suggestive",
+    "tags": [
+     {
+      "id": "423e2eae-a7a2-4a8b-ac03-a8351462d71d",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Romance"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "4d32cc48-9f00-4cca-9b5a-a839f0764984",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Comedy"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "b9af3a63-f058-46de-a9a0-e0c13906197a",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Drama"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "caaa44eb-cd40-4177-b930-79d3ef2afe87",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "School Life"
+       },
+       "description": {},
+       "group": "theme",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "e5301a23-ebd9-49dd-a0cb-2add944c7fe9",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Slice of Life"
+       },
+       "description": {},
+       "group": "genre",
+       "version": 1
+      },
+      "relationships": []
+     },
+     {
+      "id": "fad12b5e-68ba-460e-b933-9ae8318f5b65",
+      "type": "tag",
+      "attributes": {
+       "name": {
+        "en": "Gyaru"
+       },
+       "description": {},
+       "group": "theme",
+       "version": 1
+      },
+      "relationships": []
+     }
+    ],
+    "state": "published",
+    "chapterNumbersResetOnNewVolume": false,
+    "createdAt": "2019-03-29T17:37:07+00:00",
+    "updatedAt": "2025-12-25T12:35:05+00:00",
+    "version": 299,
+    "availableTranslatedLanguages": [
+     "fr",
+     "en",
+     "vi",
+     "pt-br",
+     "es-la",
+     "id",
+     "es",
+     "ru",
+     "fa",
+     "tr",
+     "hu",
+     "it"
+    ],
+    "latestUploadedChapter": "21900705-c513-4a9c-99a7-06479a917d91"
+   },
+   "relationships": [
+    {
+     "id": "4bba09c3-40c4-4cd6-9089-c47f73d5e1eb",
+     "type": "author",
+     "attributes": {
+      "name": "Fukuda Shinichi",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-04-19T21:59:45+00:00",
+      "updatedAt": "2025-05-14T04:25:58+00:00",
+      "version": 4
+     }
+    },
+    {
+     "id": "4bba09c3-40c4-4cd6-9089-c47f73d5e1eb",
+     "type": "artist",
+     "attributes": {
+      "name": "Fukuda Shinichi",
+      "imageUrl": null,
+      "biography": {},
+      "twitter": null,
+      "pixiv": null,
+      "melonBook": null,
+      "fanBox": null,
+      "booth": null,
+      "namicomi": null,
+      "nicoVideo": null,
+      "skeb": null,
+      "fantia": null,
+      "tumblr": null,
+      "youtube": null,
+      "weibo": null,
+      "naver": null,
+      "website": null,
+      "createdAt": "2021-04-19T21:59:45+00:00",
+      "updatedAt": "2025-05-14T04:25:58+00:00",
+      "version": 4
+     }
+    },
+    {
+     "id": "6ce2e9a4-deb7-4646-b479-cd658985a3e8",
+     "type": "cover_art",
+     "attributes": {
+      "description": "",
+      "volume": "15",
+      "fileName": "d3e909b9-c667-48a5-beec-ac96f23fa228.jpg",
+      "locale": "ja",
+      "createdAt": "2025-07-22T06:13:03+00:00",
+      "updatedAt": "2025-07-22T06:13:03+00:00",
+      "version": 1
+     }
+    },
+    {
+     "id": "199a4cdf-d807-4e3d-ae80-61e4fbc3c50e",
+     "type": "manga",
+     "related": "spin_off"
+    },
+    {
+     "id": "455b533c-76d8-4cd2-822e-4fd08064c382",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "60e5060e-d23a-4847-83e4-b9f1c0690624",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "842fe7b3-aad1-4c24-aea8-c885c2b3763f",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "89952dbc-bdda-433c-8611-a484c9ff8df6",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "8af2042c-fc5a-4180-a270-819e9ea1707e",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "8dbbf7b2-6e49-4bf1-a0f8-50b43af72f3f",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "96724e36-aa77-4cf9-ac46-5947d7a9639c",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "9c1ff711-fd24-49d3-b1ae-4f1a9ee4ad7d",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "cad9b0e5-a318-4c69-8097-cb81c5f3a57b",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "f6923bf3-5d92-4544-83e1-21b32b5610cb",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "f6ded04e-1799-4ee6-87dd-16d81ea9efed",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "fa27edc5-b7d9-4b22-827c-93185e810f42",
+     "type": "manga",
+     "related": "doujinshi"
+    },
+    {
+     "id": "ffbfa849-af5b-49f9-b026-cb8f685476b5",
+     "type": "manga",
+     "related": "doujinshi"
+    }
+   ]
+  }
+ ],
+ "limit": 2,
+ "offset": 0,
+ "total": 12188
+}

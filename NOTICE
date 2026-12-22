@@ -1,0 +1,28 @@
+MangaAPP
+Baseado no Mihon v0.21.3 (https://github.com/mihonapp/mihon)
+
+Copyright © 2015 Javier Tomás
+Copyright © 2024 Mihon Open Source Project
+Licenciado sob a Apache License 2.0 (veja LICENSE).
+
+Os arquivos citados abaixo foram modificados pelo projeto MangaAPP em dezembro de 2026, a partir do Mihon v0.21.3:
+- Nome, identificador, versão, ícones, cores e tema padrão.
+- Fonte MangaDex embutida: app/src/main/java/mangaapp e seu registro em AndroidSourceManager.kt.
+- Idiomas de fontes e tema ativados por padrão: LocaleHelper.kt e UiPreferences.kt.
+- Telemetria desligada: BuildConfig.kt (build-logic). google-services.json removido.
+- Atualizador apontado para as releases deste projeto: AppUpdateChecker.kt, ReleaseServiceImpl.kt,
+  GetApplicationRelease.kt, NewUpdateScreenModel.kt, MainActivity.kt e app/build.gradle.kts.
+- Campanha de doações e links sociais removidos: MainActivity.kt, MoreTab.kt, MoreScreen.kt,
+  AboutScreen.kt, BasePreferences.kt e mihon/feature/support.
+- Cores do tema padrão em presentation-core (colors_tachiyomi.xml).
+- Introdução, biblioteca vazia e tela de erro apontam para o próprio app: GuidesStep.kt, LibraryTab.kt e CrashScreen.kt.
+- User-Agent dos rastreadores (data/track) e nomes de arquivos gerados: SettingsDataScreen.kt,
+  CrashLogUtil.kt, LibraryUpdateWorker.kt e BackupRestorer.kt.
+- Avisos e ícones: BackupNotifier.kt, LibraryUpdateNotifier.kt, ExtensionInstallService.kt, LogoHeader.kt,
+  themes.xml, colors.xml e drawables. Cores: TachiyomiColorScheme.kt.
+- Projeto: settings.gradle.kts, .gitignore, README.md, CHANGELOG.md, release.yml e GetApplicationReleaseTest.kt.
+  O CHANGELOG do Mihon passou a se chamar CHANGELOG-Mihon.md.
+- Removidos: demais arquivos de .github, .idea, fastlane, CODE_OF_CONDUCT.md e CONTRIBUTING.md.
+- Textos novos e traduções que faltavam em i18n (base e pt-rBR).
+
+Este projeto não tem vínculo com o Mihon nem com o MangaDex.

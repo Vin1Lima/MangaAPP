@@ -1,0 +1,171 @@
+{
+ "result": "ok",
+ "response": "collection",
+ "data": [
+  {
+   "id": "82625848-f46c-4a7d-b07e-f276dc575492",
+   "type": "chapter",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3",
+    "title": null,
+    "translatedLanguage": "pt-br",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "publishAt": "2026-03-19T12:44:57+00:00",
+    "readableAt": "2026-03-19T12:44:57+00:00",
+    "createdAt": "2026-03-19T12:44:56+00:00",
+    "updatedAt": "2026-03-19T12:46:10+00:00",
+    "version": 3,
+    "pages": 33
+   },
+   "relationships": [
+    {
+     "id": "ddeb5a07-43e9-4217-9656-57622e32a041",
+     "type": "scanlation_group",
+     "attributes": {
+      "name": "Mega-Scan",
+      "altNames": [],
+      "locked": true,
+      "website": null,
+      "ircServer": null,
+      "ircChannel": null,
+      "discord": null,
+      "contactEmail": null,
+      "description": null,
+      "twitter": null,
+      "mangaUpdates": null,
+      "focusedLanguages": [],
+      "official": false,
+      "verified": false,
+      "inactive": false,
+      "publishDelay": null,
+      "exLicensed": false,
+      "createdAt": "2026-03-10T11:30:41+00:00",
+      "updatedAt": "2026-03-25T13:00:21+00:00",
+      "version": 4
+     }
+    },
+    {
+     "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+     "type": "manga"
+    },
+    {
+     "id": "00000000-0000-0000-0000-000000000000",
+     "type": "user"
+    }
+   ]
+  },
+  {
+   "id": "81156ce5-882f-4141-9492-09b00d912b50",
+   "type": "chapter",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": null,
+    "translatedLanguage": "pt-br",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "publishAt": "2026-03-19T12:37:07+00:00",
+    "readableAt": "2026-03-19T12:37:07+00:00",
+    "createdAt": "2026-03-19T12:37:05+00:00",
+    "updatedAt": "2026-03-19T12:38:06+00:00",
+    "version": 3,
+    "pages": 22
+   },
+   "relationships": [
+    {
+     "id": "ddeb5a07-43e9-4217-9656-57622e32a041",
+     "type": "scanlation_group",
+     "attributes": {
+      "name": "Mega-Scan",
+      "altNames": [],
+      "locked": true,
+      "website": null,
+      "ircServer": null,
+      "ircChannel": null,
+      "discord": null,
+      "contactEmail": null,
+      "description": null,
+      "twitter": null,
+      "mangaUpdates": null,
+      "focusedLanguages": [],
+      "official": false,
+      "verified": false,
+      "inactive": false,
+      "publishDelay": null,
+      "exLicensed": false,
+      "createdAt": "2026-03-10T11:30:41+00:00",
+      "updatedAt": "2026-03-25T13:00:21+00:00",
+      "version": 4
+     }
+    },
+    {
+     "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+     "type": "manga"
+    },
+    {
+     "id": "00000000-0000-0000-0000-000000000000",
+     "type": "user"
+    }
+   ]
+  },
+  {
+   "id": "a05e77dc-ff36-44e3-99a9-a36529a341a2",
+   "type": "chapter",
+   "attributes": {
+    "volume": "1",
+    "chapter": "1",
+    "title": "Ch. 01",
+    "translatedLanguage": "pt-br",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "publishAt": "2025-05-09T14:43:57+00:00",
+    "readableAt": "2025-05-09T14:43:57+00:00",
+    "createdAt": "2025-05-08T22:22:49+00:00",
+    "updatedAt": "2025-05-09T14:43:57+00:00",
+    "version": 3,
+    "pages": 27
+   },
+   "relationships": [
+    {
+     "id": "f2271d68-a79f-475c-ab2c-a5d0dda43af6",
+     "type": "scanlation_group",
+     "attributes": {
+      "name": "LRDProject",
+      "altNames": [],
+      "locked": false,
+      "website": null,
+      "ircServer": null,
+      "ircChannel": null,
+      "discord": null,
+      "contactEmail": null,
+      "description": null,
+      "twitter": null,
+      "mangaUpdates": null,
+      "focusedLanguages": [],
+      "official": false,
+      "verified": false,
+      "inactive": false,
+      "publishDelay": null,
+      "exLicensed": false,
+      "createdAt": "2025-05-05T02:54:21+00:00",
+      "updatedAt": "2025-05-05T02:54:21+00:00",
+      "version": 1
+     }
+    },
+    {
+     "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+     "type": "manga"
+    },
+    {
+     "id": "00000000-0000-0000-0000-000000000000",
+     "type": "user"
+    }
+   ]
+  }
+ ],
+ "limit": 3,
+ "offset": 0,
+ "total": 5
+}

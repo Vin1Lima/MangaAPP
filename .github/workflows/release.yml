@@ -1,0 +1,129 @@
+name: Publicar versão do app
+
+# Ao enviar uma tag v1.0.1 (igual ao versionName de app/build.gradle.kts), testa, compila, assina e
+# publica os APKs numa release do GitHub. Os apps instalados procuram ali as versões novas.
+
+on:
+  push:
+    tags: ['v*']
+
+# só o job que publica pode escrever no repositório
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Conferir a versão
+        run: |
+          v="v$(sed -nE 's/^ *versionName = "([^"]+)"$/\1/p' app/build.gradle.kts)"
+          if [ "$v" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag $GITHUB_REF_NAME não bate com o versionName de app/build.gradle.kts ($v)."
+            exit 1
+          fi
+          if ! grep -qxF "## ${GITHUB_REF_NAME#v}" CHANGELOG.md; then
+            echo "Falta o que mudou na versão ${GITHUB_REF_NAME#v} em CHANGELOG.md."
+            exit 1
+          fi
+      - name: Pacotes do Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+      - name: Testes e app ainda sem a assinatura definitiva
+        run: bash ./gradlew --no-daemon :app:testDebugUnitTest :domain:testDebugUnitTest :app:assembleRelease
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sem-assinatura
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  # A chave só existe aqui: uma máquina nova, que não roda Gradle nem nada do repositório. Um pacote de
+  # terceiros comprometido não chega perto dela.
+  assinar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: sem-assinatura
+          path: entrada
+      - name: Pacotes do Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;37.0.0" > /dev/null
+      - name: Assinar
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Faltam os segredos ANDROID_* no GitHub: sem eles o app não sai assinado."
+            exit 1
+          fi
+          jks="$RUNNER_TEMP/mangaapp-release.jks"
+          trap 'rm -f "$jks"' EXIT
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$jks"
+          mkdir -p release
+          # o app escolhe o arquivo pelo processador no nome; o universal fica sem nenhum
+          for tipo in universal arm64-v8a armeabi-v7a x86_64 x86; do
+            nome="MangaAPP-${GITHUB_REF_NAME#v}"
+            [ "$tipo" = universal ] || nome="$nome-$tipo"
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks "$jks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+              --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
+              --out "release/$nome.apk" "entrada/app-$tipo-release.apk"
+          done
+      # o celular recusa atualizar um app assinado com outra chave
+      - name: Conferir a assinatura
+        run: |
+          for apk in release/*.apk; do
+            certs="$("$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk")"
+            echo "$certs" | grep -q "SHA-256 digest: 3ec4d6e20c8b5137225783e5638e4661dc87843b2c997cfd1fd3f73c7c1cd2c1" || {
+              echo "$apk não está assinado com a chave do MangaAPP."
+              echo "$certs"
+              exit 1
+            }
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: assinado
+          path: release/*.apk
+          if-no-files-found: error
+
+  publicar:
+    needs: assinar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: assinado
+          path: release
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          # a tela de atualização do app mostra só o que vem antes do <!-->
+          {
+            awk -v titulo="## $v" '$0 == titulo { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md
+            echo '<!-->'
+            echo
+            echo "Baixe e abra o MangaAPP-$v.apk no celular. Quem já tem o app recebe esta versão sozinho."
+          } > notas.md
+          gh release create "$GITHUB_REF_NAME" release/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MangaAPP $v" \
+            --notes-file notas.md

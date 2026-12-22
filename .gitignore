@@ -1,0 +1,20 @@
+# Build files
+.gradle
+.kotlin
+build
+/dist
+
+# IDE files
+*.iml
+.idea/*
+!.idea/icon.svg
+/captures
+
+# Configuration files
+keystore.properties
+*.jks
+*.keystore
+local.properties
+
+# macOS specific files
+.DS_Store

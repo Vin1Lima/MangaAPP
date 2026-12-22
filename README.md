@@ -1,0 +1,60 @@
+# MangaAPP
+
+Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](https://github.com/mihonapp/mihon), o sucessor do Tachiyomi.
+
+**[Baixar a versão mais recente](https://github.com/Vin1Lima/MangaAPP/releases/latest)**: escolha o `MangaAPP-<versão>.apk`, abra o arquivo no celular e permita a instalação.
+
+- MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Navegar > Filtrar)
+- Biblioteca com categorias, histórico e contador de capítulos não lidos
+- Leitor nas duas direções e em rolagem vertical (webtoon)
+- Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
+- Backup e restauração
+- Atualização pelo próprio app
+- Aceita extensões do Tachiyomi e do Mihon
+
+## Compilar
+Requer JDK 17 ou mais novo e o Android SDK (`ANDROID_HOME`).
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+Os APKs ficam em `app/build/outputs/apk/release`. Um APK compilado assim usa a chave de depuração do computador e não atualiza o app baixado das releases, que tem outra chave.
+
+Testes da fonte MangaDex:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests "mangaapp.*"
+```
+
+## Atualizações
+O app procura versões novas nas releases deste repositório quando abre e a cada 4 horas. Se houver uma, mostra a tela **Nova versão disponível!** com **Atualizar agora** e **Agora não**. Ele baixa a versão nova e o Android pede para confirmar a instalação. Em **Mais > Sobre** fica o botão **Procurar por atualizações**.
+
+Para publicar uma versão:
+
+1. Em `app/build.gradle.kts`, aumente `versionName` (por exemplo, `1.0.1`) e `versionCode` (sempre maior que o anterior).
+2. Em `CHANGELOG.md`, escreva o que mudou embaixo de um título com o número da versão (`## 1.0.1`).
+3. Envie a mudança e depois uma tag com o mesmo número:
+
+```powershell
+git tag v1.0.1
+git push origin main v1.0.1
+```
+
+O GitHub testa, compila, assina e publica a release (`.github/workflows/release.yml`). Ele precisa de quatro segredos no repositório: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
+
+Guarde uma cópia da chave e da senha fora do computador. Sem elas, não dá mais para atualizar o app de quem já o instalou.
+
+## Onde fica cada coisa
+- `app/src/main/java/mangaapp/source/mangadex`: fonte MangaDex
+- `app/src/main/java/eu/kanade/presentation/theme/colorscheme/TachiyomiColorScheme.kt`: cores do tema padrão
+- `docs/superpowers/specs`: decisões do projeto
+
+## Regras do MangaDex
+O app credita o MangaDex e os grupos de tradução. As regras do site proíbem anúncios e cobrança em apps que usam a API.
+
+## Contas do MyAnimeList, AniList e outros
+O login usa os cadastros do Mihon nesses serviços. Se o Mihon também estiver instalado, escolha o MangaAPP quando o Android perguntar qual app abrir.
+
+## Licença
+Apache 2.0, como o Mihon. Veja `LICENSE` e `NOTICE`.
