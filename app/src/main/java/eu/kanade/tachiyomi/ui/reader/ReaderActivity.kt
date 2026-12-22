@@ -228,6 +228,11 @@ class ReaderActivity : BaseActivity() {
                     ReaderViewModel.Event.PageChanged -> {
                         displayRefreshHost.flash()
                     }
+                    is ReaderViewModel.Event.OpenSite -> {
+                        // Without the source, so the site gets the browser's User-Agent instead of the API's
+                        startActivity(WebViewActivity.newIntent(this, event.url, title = event.title))
+                        finish()
+                    }
                     is ReaderViewModel.Event.SetOrientation -> {
                         setOrientation(event.orientation)
                     }

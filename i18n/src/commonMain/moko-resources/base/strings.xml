@@ -1097,6 +1097,8 @@
     <string name="about_based_on_mihon_summary">Open source project, Apache 2.0 license</string>
     <string name="about_mangadex">Built-in source: MangaDex</string>
     <string name="about_mangadex_summary">Chapters are translated by the groups credited in each one. No affiliation with MangaDex.</string>
+    <string name="about_mangaplus">Built-in source: MANGA Plus</string>
+    <string name="about_mangaplus_summary">Official Shueisha releases, read on the MANGA Plus site. The list comes from MangaDex. No affiliation with Shueisha.</string>
     <string name="crash_screen_description_logs">%s ran into an unexpected error. Save the crash logs and send them to whoever gave you the app.</string>
     <string name="onboarding_guides_mangadex">New to %s? MangaDex is ready to use: open the Browse tab and pick a manga.</string>
 </resources>

@@ -9,6 +9,7 @@ Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](
 Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. As outras versões ficam em [Releases](https://github.com/Vin1Lima/MangaAPP/releases).
 
 - MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Navegar > Filtrar)
+- MANGA Plus em português: o catálogo aparece no app e os capítulos abrem no leitor oficial do site
 - Biblioteca com categorias, histórico e contador de capítulos não lidos
 - Leitor nas duas direções e em rolagem vertical (webtoon)
 - Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
@@ -25,7 +26,7 @@ Requer JDK 17 ou mais novo e o Android SDK (`ANDROID_HOME`).
 
 Os APKs ficam em `app/build/outputs/apk/release`. Um APK compilado assim usa a chave de depuração do computador e não atualiza o app baixado das releases, que tem outra chave.
 
-Testes da fonte MangaDex:
+Testes das fontes embutidas:
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest --tests "mangaapp.*"
@@ -52,11 +53,17 @@ Guarde uma cópia da chave e da senha fora do computador. Sem elas, não dá mai
 
 ## Onde fica cada coisa
 - `app/src/main/java/mangaapp/source/mangadex`: fonte MangaDex
+- `app/src/main/java/mangaapp/source/mangaplus`: fonte MANGA Plus
 - `app/src/main/java/eu/kanade/presentation/theme/colorscheme/TachiyomiColorScheme.kt`: cores do tema padrão
 - `docs/superpowers/specs`: decisões do projeto
 
 ## Regras do MangaDex
 O app credita o MangaDex e os grupos de tradução. As regras do site proíbem anúncios e cobrança em apps que usam a API.
+
+## MANGA Plus
+A lista de obras e capítulos vem da API do MangaDex, e a leitura acontece no site oficial, dentro do app. Por isso não há download nem leitura sem internet, e abrir um capítulo já o marca como lido.
+
+O site mantém abertos os 3 primeiros capítulos e, nas séries em andamento, também os 3 últimos. O app mostra só esses. As obras liberadas do começo ao fim ficam na lista `FULLY_OPEN` de `MangaPlusParser.kt`, que precisa ser atualizada à mão.
 
 ## Contas do MyAnimeList, AniList e outros
 O login usa os cadastros do Mihon nesses serviços. Se o Mihon também estiver instalado, escolha o MangaAPP quando o Android perguntar qual app abrir.

@@ -1,0 +1,1459 @@
+{
+ "data": [
+  {
+   "id": "f96ea3d4-0180-4c9f-85ca-7be3fcbf64d1",
+   "attributes": {
+    "volume": "1",
+    "chapter": "1",
+    "title": "Bonitão do Cabelo Escuro",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:16+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "b7aed0fc-0e1e-46b5-9faf-fe96b2e16d10",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": "Bonitão Loiro",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:18+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a07a8498-0079-462b-ab5d-2e866ee5bcc3",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3",
+    "title": "Doug",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:20+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "60ec03c5-9af6-4463-be45-6f93cba2f479",
+   "attributes": {
+    "volume": "14",
+    "chapter": "100",
+    "title": "Rita",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000549",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:23+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "1423b306-8b97-4a36-9b87-0bd04d041f3f",
+   "attributes": {
+    "volume": null,
+    "chapter": null,
+    "title": null,
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000552",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:25+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "0da2a92c-565d-44af-a96f-3102fb7e7305",
+   "attributes": {
+    "volume": "14",
+    "chapter": "101",
+    "title": "Lembre-se",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000554",
+    "isUnavailable": false,
+    "readableAt": "2025-01-16T01:00:27+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d2c008c6-db47-4e60-bd1d-f07d35cb6453",
+   "attributes": {
+    "volume": "14",
+    "chapter": "102",
+    "title": "De Brincadeirinha",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000547",
+    "isUnavailable": false,
+    "readableAt": "2025-01-29T15:01:49+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "3d4d5639-b836-42ee-8e9a-fb250dcc628b",
+   "attributes": {
+    "volume": "15",
+    "chapter": "103",
+    "title": "Desde Que Te Conheci",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000557",
+    "isUnavailable": false,
+    "readableAt": "2025-03-26T15:01:21+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "7f6c53e7-4fa6-4246-9911-b8ac21c217ee",
+   "attributes": {
+    "volume": "15",
+    "chapter": "103.4",
+    "title": null,
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000559",
+    "isUnavailable": false,
+    "readableAt": "2025-04-02T15:01:42+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "6650f3c3-3acd-4be1-8b2f-48d9453c81da",
+   "attributes": {
+    "volume": "15",
+    "chapter": "104",
+    "title": "Louis",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000556",
+    "isUnavailable": false,
+    "readableAt": "2025-04-09T15:01:46+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "e765b763-07b0-4c4f-a655-47a08c2c5e8b",
+   "attributes": {
+    "volume": null,
+    "chapter": null,
+    "title": null,
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000668",
+    "isUnavailable": false,
+    "readableAt": "2025-04-16T15:01:52+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "0cabe970-fa73-4acb-84ef-112f3232f176",
+   "attributes": {
+    "volume": "15",
+    "chapter": "105",
+    "title": "Silvia",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000669",
+    "isUnavailable": false,
+    "readableAt": "2025-04-23T15:01:37+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "388ddd82-5706-47cd-9c7d-122782466cb0",
+   "attributes": {
+    "volume": "15",
+    "chapter": "106",
+    "title": "A Noite e O Mar",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000670",
+    "isUnavailable": false,
+    "readableAt": "2025-05-07T15:01:53+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "2c646fdb-9580-455f-ab4c-6b9f2b298a35",
+   "attributes": {
+    "volume": "15",
+    "chapter": "107",
+    "title": "Snow Dust",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000671",
+    "isUnavailable": false,
+    "readableAt": "2025-05-21T15:05:57+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "8ada2a49-690f-4e15-a3fd-16d7f66d3462",
+   "attributes": {
+    "volume": "15",
+    "chapter": "108",
+    "title": "Juntas",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000727",
+    "isUnavailable": false,
+    "readableAt": "2025-06-04T15:05:29+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "ac87c57d-6a3b-4df8-81d1-0e16c7d3401a",
+   "attributes": {
+    "volume": "15",
+    "chapter": "109",
+    "title": "Ambiguidade",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000728",
+    "isUnavailable": false,
+    "readableAt": "2025-06-18T15:05:40+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "1ab50b7a-db98-4cad-b8d9-38480d2b6788",
+   "attributes": {
+    "volume": "15",
+    "chapter": "109.2",
+    "title": "Capítulo Extra 13",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000729",
+    "isUnavailable": false,
+    "readableAt": "2025-06-25T15:05:59+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "2b185c8e-9db3-47f2-a594-a6e48e6902cd",
+   "attributes": {
+    "volume": null,
+    "chapter": null,
+    "title": null,
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000730",
+    "isUnavailable": false,
+    "readableAt": "2025-07-30T15:05:43+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "80bb21fd-1c7c-4ee4-bd4b-54daa8c57e48",
+   "attributes": {
+    "volume": "16",
+    "chapter": "110",
+    "title": "Pescadores Assassinos",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000731",
+    "isUnavailable": false,
+    "readableAt": "2025-08-13T15:05:39+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "0095978d-f779-403b-9244-e48d79271773",
+   "attributes": {
+    "volume": "16",
+    "chapter": "111",
+    "title": "Birra",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000732",
+    "isUnavailable": false,
+    "readableAt": "2025-08-27T15:05:49+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "3175fadb-6996-4dcb-872c-d48f8c61b8a4",
+   "attributes": {
+    "volume": "16",
+    "chapter": "112",
+    "title": "Terra Natal",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000733",
+    "isUnavailable": false,
+    "readableAt": "2025-09-13T01:02:12+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "ca8fd65b-4b73-4510-a4f7-4c0b53c2240a",
+   "attributes": {
+    "volume": "16",
+    "chapter": "113",
+    "title": "Brincando Adoidado",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000818",
+    "isUnavailable": false,
+    "readableAt": "2025-09-24T15:01:55+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d6b7b6cf-e9ad-4efb-98b0-b63342bb31db",
+   "attributes": {
+    "volume": "16",
+    "chapter": "114",
+    "title": "Love Forever",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000880",
+    "isUnavailable": false,
+    "readableAt": "2025-10-06T15:04:33+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4da9e66b-8e40-4136-87f1-6cc64b6756ac",
+   "attributes": {
+    "volume": "16",
+    "chapter": "115",
+    "title": "Roda-Gigante",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000881",
+    "isUnavailable": false,
+    "readableAt": "2025-10-08T15:03:01+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "5c4152f7-aecd-4d90-a6f4-1aaad6ada72a",
+   "attributes": {
+    "volume": "16",
+    "chapter": "116",
+    "title": "Vingança",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000882",
+    "isUnavailable": false,
+    "readableAt": "2025-10-22T15:07:05+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "f3d2399d-9271-4498-8328-ba3b57a52556",
+   "attributes": {
+    "volume": "16",
+    "chapter": "117",
+    "title": "Não Dá Para Mudar",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000883",
+    "isUnavailable": false,
+    "readableAt": "2025-11-05T15:06:20+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "e001620a-baaf-4935-82ef-edc84d07eeac",
+   "attributes": {
+    "volume": "16",
+    "chapter": "117",
+    "title": "Não Dá Para Mudar",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000883",
+    "isUnavailable": false,
+    "readableAt": "2025-12-03T01:12:17+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "43062ce1-04da-43ff-afe7-01cebfcb30c2",
+   "attributes": {
+    "volume": "17",
+    "chapter": "118",
+    "title": "Aposta",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000884",
+    "isUnavailable": false,
+    "readableAt": "2025-12-03T15:06:25+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "c8677361-3303-4fb5-831a-d8a1b3d1bfa3",
+   "attributes": {
+    "volume": "17",
+    "chapter": "119",
+    "title": "Sinceridade",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000918",
+    "isUnavailable": false,
+    "readableAt": "2025-12-17T15:06:28+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4d8ce8fd-0a21-48bf-9e21-c6e91d677d3c",
+   "attributes": {
+    "volume": "17",
+    "chapter": "119.1",
+    "title": "Capítulo Extra 14",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000919",
+    "isUnavailable": false,
+    "readableAt": "2025-12-31T15:06:08+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "77565fa9-3723-4ff7-9940-82c8e1f1127a",
+   "attributes": {
+    "volume": "17",
+    "chapter": "120",
+    "title": "Eu Tinha Inveja de Você",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000947",
+    "isUnavailable": false,
+    "readableAt": "2026-01-14T15:05:49+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d6d71d39-996b-4c51-ae84-f8dd53d4ed4e",
+   "attributes": {
+    "volume": "17",
+    "chapter": "121",
+    "title": "Te Amo Mais do Que Tudo",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000948",
+    "isUnavailable": false,
+    "readableAt": "2026-01-28T15:05:48+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d8b73c91-778d-4a63-9738-2ffd4a595d52",
+   "attributes": {
+    "volume": "17",
+    "chapter": "122",
+    "title": "Bonitões na Caixa",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000970",
+    "isUnavailable": false,
+    "readableAt": "2026-02-11T15:06:03+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "b071a43b-79d0-4a3d-9437-a6f3e9993c47",
+   "attributes": {
+    "volume": "17",
+    "chapter": "123",
+    "title": "Ingênua",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000971",
+    "isUnavailable": false,
+    "readableAt": "2026-02-25T15:06:04+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d169f658-2752-497b-b82b-9e2c38c0f36a",
+   "attributes": {
+    "volume": "17",
+    "chapter": "123.1",
+    "title": "Capítulo Extra 15",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001001",
+    "isUnavailable": false,
+    "readableAt": "2026-03-11T15:05:28+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "7bbadadc-8707-4e20-949c-b81086f6a251",
+   "attributes": {
+    "volume": "18",
+    "chapter": "124",
+    "title": "Adeus",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001002",
+    "isUnavailable": false,
+    "readableAt": "2026-03-25T15:05:24+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "8c17dd61-a086-4563-9251-56d39b8c1c25",
+   "attributes": {
+    "volume": "18",
+    "chapter": "125",
+    "title": "Torneio Para Ver Quem Se Exibe Melhor Como Ex-Namorado",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001027",
+    "isUnavailable": false,
+    "readableAt": "2026-04-08T15:05:26+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "9eb4c832-5b1e-405f-a31c-06efc001fd61",
+   "attributes": {
+    "volume": "18",
+    "chapter": "126",
+    "title": "Armadilha",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001028",
+    "isUnavailable": false,
+    "readableAt": "2026-04-22T15:05:35+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4a864798-c0eb-42bf-950c-81065dc16b00",
+   "attributes": {
+    "volume": "18",
+    "chapter": "126.1",
+    "title": "Capítulo Extra 16",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001051",
+    "isUnavailable": false,
+    "readableAt": "2026-05-06T15:05:36+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "c0ea19be-39af-4920-a426-3c05f54e3aff",
+   "attributes": {
+    "volume": "18",
+    "chapter": "127",
+    "title": "Spinach",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001052",
+    "isUnavailable": false,
+    "readableAt": "2026-05-21T21:02:44+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4c3650d5-2939-4000-bfb7-5f7d07387575",
+   "attributes": {
+    "volume": "18",
+    "chapter": "128",
+    "title": "Imortal",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001053",
+    "isUnavailable": false,
+    "readableAt": "2026-06-03T15:05:26+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "b0d0d012-0150-4c8c-852e-6008349bb1f6",
+   "attributes": {
+    "volume": "18",
+    "chapter": "129",
+    "title": "Great Reset",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001078",
+    "isUnavailable": false,
+    "readableAt": "2026-06-17T15:05:31+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "712ad925-8d2a-4c54-b820-e29e7219a049",
+   "attributes": {
+    "volume": null,
+    "chapter": "130",
+    "title": "Eu Já Sabia",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001079",
+    "isUnavailable": false,
+    "readableAt": "2026-07-01T15:05:36+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "1e914938-9364-47b0-a0f1-9717f1b387d8",
+   "attributes": {
+    "volume": null,
+    "chapter": "134",
+    "title": "Floresta",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001102",
+    "isUnavailable": false,
+    "readableAt": "2026-07-29T15:05:31+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "85690103-6a6a-492f-b000-89c575466426",
+   "attributes": {
+    "volume": null,
+    "chapter": "135",
+    "title": "Quando Um Veado Escapa",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001183",
+    "isUnavailable": false,
+    "readableAt": "2026-08-05T15:06:57+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "bc799296-7273-4230-8632-a52036399acd",
+   "attributes": {
+    "volume": null,
+    "chapter": "136",
+    "title": "Tapio",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2026-08-12T15:07:27+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "384d5f3b-7d90-4970-bea1-a49c20ea5162",
+   "attributes": {
+    "volume": null,
+    "chapter": "137",
+    "title": "Neve",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2026-08-19T15:06:47+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d1dd49ec-5550-4c33-b3ab-a1b386bbb2de",
+   "attributes": {
+    "volume": null,
+    "chapter": "138",
+    "title": "Mais Do Que Qualquer Outra Pessoa Neste Mundo",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2026-08-26T20:01:54+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4a672985-dbb4-4ffd-89b1-c7dac897cbf5",
+   "attributes": {
+    "volume": "1",
+    "chapter": "1",
+    "title": "Bonitão do Cabelo Escuro",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000548",
+    "isUnavailable": false,
+    "readableAt": "2026-08-27T09:49:46+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "58ee944e-1541-4cb8-a6d4-97c02fdbad70",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": "Bonitão Loiro",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000561",
+    "isUnavailable": false,
+    "readableAt": "2026-08-27T09:49:52+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "0ca52643-738e-498c-afc0-43dd9308a8db",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3",
+    "title": "Doug",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5000550",
+    "isUnavailable": false,
+    "readableAt": "2026-08-27T09:49:58+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "9edac300-1ce8-4374-b98c-8c024dcf9f80",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3.5",
+    "title": "Capítulo Extra 17",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001187",
+    "isUnavailable": false,
+    "readableAt": "2026-09-02T15:11:51+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "ae9b58a8-5397-4301-a6e9-ac136ad96465",
+   "attributes": {
+    "volume": null,
+    "chapter": "139",
+    "title": "Abelhas-operárias",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001218",
+    "isUnavailable": false,
+    "readableAt": "2026-09-09T16:21:40+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a7eb3e60-e4b8-48ee-9e2b-2ceafd3a2988",
+   "attributes": {
+    "volume": null,
+    "chapter": "140",
+    "title": "Confiança",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001219",
+    "isUnavailable": false,
+    "readableAt": "2026-09-16T15:10:09+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "21dde117-c13a-489a-ad3b-ad918c6b0ebe",
+   "attributes": {
+    "volume": null,
+    "chapter": "141",
+    "title": "Livro Ilustrado",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001220",
+    "isUnavailable": false,
+    "readableAt": "2026-09-23T15:07:09+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "733e95ab-dfc3-4787-b9e4-3f467b308460",
+   "attributes": {
+    "volume": null,
+    "chapter": "142",
+    "title": "Pirralho",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001221",
+    "isUnavailable": false,
+    "readableAt": "2026-09-30T15:09:40+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "fc823130-f1c4-46bf-b363-8bf00e50619c",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3.5",
+    "title": "Capítulo Extra 18",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001248",
+    "isUnavailable": false,
+    "readableAt": "2026-10-07T15:09:10+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "3f7a85fc-9956-402c-88f3-4baac9a02b6b",
+   "attributes": {
+    "volume": null,
+    "chapter": "144",
+    "title": "O Nível Mais Baixo",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001250",
+    "isUnavailable": false,
+    "readableAt": "2026-10-22T15:10:51+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "8076eff4-beeb-4d11-884f-63f99fbb961e",
+   "attributes": {
+    "volume": null,
+    "chapter": "145",
+    "title": "A Fórmula Para Se Dar Bem Com o Irmãozinho",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001251",
+    "isUnavailable": false,
+    "readableAt": "2026-10-28T15:10:08+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4a7ea76c-0d10-4ce1-8389-01c725b5ece4",
+   "attributes": {
+    "volume": null,
+    "chapter": "146",
+    "title": "Um Mundo Gentil",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001284",
+    "isUnavailable": false,
+    "readableAt": "2026-11-04T15:09:19+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "49e9592a-705b-409c-8ea1-ce7943764388",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3.5",
+    "title": "Capítulo Extra 19",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001285",
+    "isUnavailable": false,
+    "readableAt": "2026-11-11T15:10:00+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "ed254476-2ca1-4363-9495-000bed732bb5",
+   "attributes": {
+    "volume": null,
+    "chapter": "147",
+    "title": "Bonitão Aristocrata",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001286",
+    "isUnavailable": false,
+    "readableAt": "2026-11-18T15:10:27+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a38f3ffa-65b6-4934-ab71-fc6ec4f3404a",
+   "attributes": {
+    "volume": null,
+    "chapter": "148",
+    "title": "Coisas Boas",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001287",
+    "isUnavailable": false,
+    "readableAt": "2026-11-25T15:10:00+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "854db46d-736d-4a55-a1a4-1e66087dfb56",
+   "attributes": {
+    "volume": null,
+    "chapter": "149",
+    "title": "Great Reset",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001288",
+    "isUnavailable": false,
+    "readableAt": "2026-12-02T15:09:15+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "e9081e9a-df03-42cb-a1da-f2aaed90ca4c",
+   "attributes": {
+    "volume": null,
+    "chapter": "150",
+    "title": "Achando que Venceu",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001304",
+    "isUnavailable": false,
+    "readableAt": "2026-12-09T15:10:13+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "2fcd2966-ad33-4651-99a3-e9b73241f230",
+   "attributes": {
+    "volume": null,
+    "chapter": "150.5",
+    "title": "Capítulo Extra 20",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001305",
+    "isUnavailable": false,
+    "readableAt": "2026-12-16T15:09:36+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "f8f3f045-01b5-4216-8f41-d947d8b448b0",
+     "type": "manga"
+    }
+   ]
+  }
+ ],
+ "limit": 100,
+ "offset": 0,
+ "total": 66
+}

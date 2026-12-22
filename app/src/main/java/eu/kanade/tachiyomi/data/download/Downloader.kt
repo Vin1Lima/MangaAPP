@@ -48,6 +48,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
+import mangaapp.source.mangaplus.isReadOnSite
 import mihon.core.archive.ZipWriter
 import mihon.core.metro.AppCoroutineScope
 import nl.adaptivity.xmlutil.serialization.XML
@@ -352,7 +353,7 @@ class Downloader(
      * @return true if the downloader should be started.
      */
     suspend fun queueChapters(manga: Manga, chapters: List<Chapter>, autoStart: Boolean): Boolean {
-        if (chapters.isEmpty()) return false
+        if (chapters.isEmpty() || isReadOnSite(manga.source)) return false
 
         val source = sourceManager.get(manga.source) as? HttpSource ?: return false
         val wasEmpty = queueState.value.isEmpty()

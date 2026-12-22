@@ -969,6 +969,8 @@
     <string name="about_based_on_mihon_summary">Projeto de código aberto, licença Apache 2.0</string>
     <string name="about_mangadex">Fonte embutida: MangaDex</string>
     <string name="about_mangadex_summary">Os capítulos são traduzidos pelos grupos creditados em cada um. Sem vínculo com o MangaDex.</string>
+    <string name="about_mangaplus">Fonte embutida: MANGA Plus</string>
+    <string name="about_mangaplus_summary">Lançamentos oficiais da Shueisha, lidos no site do MANGA Plus. A lista vem do MangaDex. Sem vínculo com a Shueisha.</string>
     <string name="pref_load_ahead_only_over_wifi">Carregar adiante só no Wi-Fi</string>
     <string name="pref_load_ahead_only_over_wifi_summary">Economiza dados móveis carregando só as páginas próximas da que você está lendo</string>
     <string name="pref_hardware_bitmap_threshold">Limite personalizado de bitmap de hardware</string>

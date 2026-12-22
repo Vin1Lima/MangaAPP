@@ -16,7 +16,9 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import mangaapp.source.mangadex.MangaDexHttp
 import mangaapp.source.mangadex.mangaDexSources
+import mangaapp.source.mangaplus.MangaPlus
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.repository.StubSourceRepository
@@ -49,7 +51,8 @@ class AndroidSourceManager(
 
     init {
         // Installed extensions are added later, so they replace a built-in source with the same id
-        val builtInSources = mangaDexSources(networkHelper)
+        val mangaDexHttp = MangaDexHttp(networkHelper)
+        val builtInSources = mangaDexSources(mangaDexHttp) + MangaPlus(mangaDexHttp)
         builtInSources.forEach { registerStubSource(StubSource.from(it)) }
 
         scope.launch {

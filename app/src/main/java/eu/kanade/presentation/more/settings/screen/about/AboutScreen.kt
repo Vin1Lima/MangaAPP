@@ -156,6 +156,14 @@ object AboutScreen : Screen() {
                         onPreferenceClick = { uriHandler.openUri("https://mangadex.org") },
                     )
                 }
+
+                item {
+                    TextPreferenceWidget(
+                        title = stringResource(MR.strings.about_mangaplus),
+                        subtitle = stringResource(MR.strings.about_mangaplus_summary),
+                        onPreferenceClick = { uriHandler.openUri("https://mangaplus.shueisha.co.jp") },
+                    )
+                }
             }
         }
     }

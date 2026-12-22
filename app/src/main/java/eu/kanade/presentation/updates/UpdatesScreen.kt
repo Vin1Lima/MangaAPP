@@ -29,6 +29,7 @@ import eu.kanade.tachiyomi.ui.updates.UpdatesViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mangaapp.source.mangaplus.isReadOnSite
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.CalendarMonth
 import mihon.icons.materialsymbols.rounded.FilterList
@@ -239,7 +240,9 @@ private fun UpdatesBottomBar(
         onDownloadClicked = {
             onDownloadChapter(selected, ChapterDownloadAction.START)
         }.takeIf {
-            selected.fastAny { it.downloadStateProvider() != Download.State.DOWNLOADED }
+            selected.fastAny {
+                it.downloadStateProvider() != Download.State.DOWNLOADED && !isReadOnSite(it.update.sourceId)
+            }
         },
         onDeleteClicked = {
             onMultiDeleteClicked(selected)

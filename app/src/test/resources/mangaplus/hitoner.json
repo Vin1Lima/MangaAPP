@@ -1,0 +1,425 @@
+{
+ "data": [
+  {
+   "id": "2b388f62-53fe-4746-89ea-d2e4e60cf510",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": "A Espécie Invasora Conhecida como Hito, Capítulo 02: \"Eu Sou Um Hito.\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001188",
+    "isUnavailable": false,
+    "readableAt": "2026-08-19T01:22:52+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "92d6d03b-458e-45ec-9494-e4a724f4f61a",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": "A Espécie Invasora Conhecida como Hito, Capítulo 02: \"Eu Sou Um Hito.\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001188",
+    "isUnavailable": false,
+    "readableAt": "2026-08-19T01:22:57+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "29da97f9-d20b-4300-b68c-399d726f7dbf",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3",
+    "title": "\"A Língua dos Hitos\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001189",
+    "isUnavailable": false,
+    "readableAt": "2026-08-19T01:23:04+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "cea83140-2533-4692-a230-c317a18d582b",
+   "attributes": {
+    "volume": "1",
+    "chapter": "4",
+    "title": "\"Hito-Senpai\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001190",
+    "isUnavailable": false,
+    "readableAt": "2026-08-25T15:07:14+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "80d8dafb-0715-4ba2-8441-9209f799d1b3",
+   "attributes": {
+    "volume": "1",
+    "chapter": "5",
+    "title": "\"Simpósio Hito\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001191",
+    "isUnavailable": false,
+    "readableAt": "2026-08-25T15:07:20+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "53298322-3bb7-4196-a60c-025394e0165a",
+   "attributes": {
+    "volume": null,
+    "chapter": "6",
+    "title": "\"Simpósio Hito, Parte 2\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001192",
+    "isUnavailable": false,
+    "readableAt": "2026-09-01T15:08:31+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "3866bd93-a3ba-4f9e-9006-d07ebb5bf394",
+   "attributes": {
+    "volume": null,
+    "chapter": "7",
+    "title": "\"O Planeta dos Hitos\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001193",
+    "isUnavailable": false,
+    "readableAt": "2026-09-01T15:08:37+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "bf48ee6a-158f-4b17-b362-12f342e03775",
+   "attributes": {
+    "volume": null,
+    "chapter": "8",
+    "title": "\"Quarentena Hito\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001194",
+    "isUnavailable": false,
+    "readableAt": "2026-09-08T15:08:00+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "698bd0e9-0008-4ef9-b05c-dc8fdde9da72",
+   "attributes": {
+    "volume": null,
+    "chapter": "9",
+    "title": "\"O Julgamento do Hito\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001195",
+    "isUnavailable": false,
+    "readableAt": "2026-09-08T15:08:06+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "02337f8d-46ab-48ab-99d3-4d5f7eb5921b",
+   "attributes": {
+    "volume": null,
+    "chapter": "10",
+    "title": "\"O Julgamento do Hito, Parte 2\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001196",
+    "isUnavailable": false,
+    "readableAt": "2026-09-15T15:09:10+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "dbc2973a-de71-44fa-914f-58e195f38196",
+   "attributes": {
+    "volume": null,
+    "chapter": "11",
+    "title": "\"Pegadas de Hitos\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001197",
+    "isUnavailable": false,
+    "readableAt": "2026-09-15T15:09:26+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4055019b-c0af-4403-9d2b-d689658375c9",
+   "attributes": {
+    "volume": null,
+    "chapter": "11.5",
+    "title": "Capítulo Extra: \"A Ascensão dos Hitoners\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001198",
+    "isUnavailable": false,
+    "readableAt": "2026-09-22T15:07:56+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "00d6e453-1854-46b1-a1e9-593f0783c538",
+   "attributes": {
+    "volume": null,
+    "chapter": "12",
+    "title": "\"Drones Hitos\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001199",
+    "isUnavailable": false,
+    "readableAt": "2026-09-22T15:08:03+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a2b42ef6-dd19-486d-b02a-1ab0ebd60a93",
+   "attributes": {
+    "volume": null,
+    "chapter": "13",
+    "title": "\"Hito: De Volta ao Lar\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001200",
+    "isUnavailable": false,
+    "readableAt": "2026-09-29T15:25:13+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "2939c1ae-f109-4981-bab2-635e28492e3d",
+   "attributes": {
+    "volume": null,
+    "chapter": "13.5",
+    "title": null,
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001242",
+    "isUnavailable": false,
+    "readableAt": "2026-10-06T15:08:39+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "1dd98812-7cf5-49b2-bb30-d190999d3cb9",
+   "attributes": {
+    "volume": null,
+    "chapter": "14",
+    "title": "\"Hito: De Volta ao Lar, Parte 2\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001243",
+    "isUnavailable": false,
+    "readableAt": "2026-10-20T15:09:34+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "96cd90ff-3c93-4f63-a4a5-7dd231eefa90",
+   "attributes": {
+    "volume": null,
+    "chapter": "15",
+    "title": "\"Hito: De Volta ao Lar, Parte 3\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001276",
+    "isUnavailable": false,
+    "readableAt": "2026-11-03T15:09:46+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "c294b09d-bd1a-4270-856f-2b24a85c3737",
+   "attributes": {
+    "volume": null,
+    "chapter": "16",
+    "title": "\"Hito: De Volta ao Lar, Parte 4\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001277",
+    "isUnavailable": false,
+    "readableAt": "2026-12-01T15:07:52+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "61604a75-90a6-43fb-9ffd-28b460e797cb",
+   "attributes": {
+    "volume": null,
+    "chapter": "16.5",
+    "title": "Capítulo Extra 2",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001278",
+    "isUnavailable": false,
+    "readableAt": "2026-12-15T15:08:14+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "59ef045c-0712-4f15-bb54-52bffd87481b",
+     "type": "manga"
+    }
+   ]
+  }
+ ],
+ "limit": 100,
+ "offset": 0,
+ "total": 19
+}

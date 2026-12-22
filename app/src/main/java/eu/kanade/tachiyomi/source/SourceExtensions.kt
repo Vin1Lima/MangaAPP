@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.source
 
 import android.content.Context
+import mangaapp.source.mangaplus.isReadOnSite
 import mihon.app.di.appGraph
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.source.local.isLocal
@@ -23,3 +24,5 @@ fun Source.getNameForMangaInfo(): String {
 }
 
 fun Source.isLocalOrStub(): Boolean = isLocal() || this is StubSource
+
+fun Source.supportsDownloads(): Boolean = !isLocalOrStub() && !isReadOnSite(id)

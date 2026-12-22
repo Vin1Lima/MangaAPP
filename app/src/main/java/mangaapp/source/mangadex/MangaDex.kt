@@ -147,10 +147,7 @@ internal class MangaDexHttp(private val network: NetworkHelper) {
     }
 }
 
-internal fun mangaDexSources(network: NetworkHelper): List<MangaDex> {
-    val http = MangaDexHttp(network)
-    return listOf(
-        MangaDex(lang = "pt-BR", apiLanguage = "pt-br", http = http),
-        MangaDex(lang = "en", apiLanguage = "en", http = http),
-    )
-}
+internal fun mangaDexSources(http: MangaDexHttp): List<MangaDex> = listOf(
+    MangaDex(lang = "pt-BR", apiLanguage = "pt-br", http = http),
+    MangaDex(lang = "en", apiLanguage = "en", http = http),
+)

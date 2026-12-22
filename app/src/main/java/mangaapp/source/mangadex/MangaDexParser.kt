@@ -100,7 +100,7 @@ internal class MangaDexParser(private val language: String) {
             ?.let { "$UPLOADS_URL/covers/${dto.id}/$it.512.jpg" }
     }
 
-    private fun chapter(dto: ChapterDto): SChapter = SChapter.create().apply {
+    fun chapter(dto: ChapterDto): SChapter = SChapter.create().apply {
         val attributes = dto.attributes
         val number = listOfNotNull(
             attributes.volume?.takeIf { it.isNotBlank() }?.let { "Vol.$it" },

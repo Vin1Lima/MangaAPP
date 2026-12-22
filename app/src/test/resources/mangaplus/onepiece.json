@@ -1,0 +1,403 @@
+{
+ "data": [
+  {
+   "id": "c6744838-5fda-45d4-8b18-5664738bee56",
+   "attributes": {
+    "volume": "1",
+    "chapter": "1",
+    "title": "Romance Dawn",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/1009174",
+    "isUnavailable": false,
+    "readableAt": "2025-12-10T01:09:33+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "c73dfc73-f98a-4052-b46c-2ac7f136738f",
+   "attributes": {
+    "volume": "1",
+    "chapter": "2",
+    "title": "O Homem \"Luffy do Chapéu de Palha\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/1009175",
+    "isUnavailable": false,
+    "readableAt": "2025-12-10T01:09:36+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a1c5c153-2544-48a2-8f58-cb694f405db9",
+   "attributes": {
+    "volume": "1",
+    "chapter": "3",
+    "title": "Surge Zoro, o Caçador de Piratas",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/1009176",
+    "isUnavailable": false,
+    "readableAt": "2025-12-10T01:09:37+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "09143ed6-34a1-4100-8d7c-884d4f5470ac",
+   "attributes": {
+    "volume": null,
+    "chapter": "1183",
+    "title": "\"Que Bom Dia Sereia\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/",
+    "isUnavailable": false,
+    "readableAt": "2026-05-24T15:05:38+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "07e39d4e-49f1-4e53-a12e-da0ebb079b64",
+   "attributes": {
+    "volume": null,
+    "chapter": "1189",
+    "title": "\"O Rei Do Mundo\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001084",
+    "isUnavailable": false,
+    "readableAt": "2026-07-29T14:25:08+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "d6fb6898-9cf6-48e7-a910-43c46e8dd2cd",
+   "attributes": {
+    "volume": null,
+    "chapter": "1190",
+    "title": "\"Aquele Cuja Morte É Comemorada\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001085",
+    "isUnavailable": false,
+    "readableAt": "2026-08-09T15:07:23+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "5b8c6763-6f81-4437-a932-f766993160ad",
+   "attributes": {
+    "volume": null,
+    "chapter": "1191",
+    "title": "\"Loki Ainda Vai Estar Aqui\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001167",
+    "isUnavailable": false,
+    "readableAt": "2026-08-23T15:07:33+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "01143730-ed65-4df7-8f4a-8cb73d9fd9f3",
+   "attributes": {
+    "volume": null,
+    "chapter": "1192",
+    "title": "\"Nós Não Vamos Permitir!!!\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001204",
+    "isUnavailable": false,
+    "readableAt": "2026-09-06T15:20:59+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "24ddaea4-57e7-47ce-ac44-ff55dd65dd29",
+   "attributes": {
+    "volume": null,
+    "chapter": "1193",
+    "title": "\"Ainda Estou Praticando\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001205",
+    "isUnavailable": false,
+    "readableAt": "2026-09-13T15:11:04+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "455b73e5-3c74-40a0-b7de-44859269d4dd",
+   "attributes": {
+    "volume": null,
+    "chapter": "1194",
+    "title": "\"Todas as Coisas Estão em Constante Mudança\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001206",
+    "isUnavailable": false,
+    "readableAt": "2026-09-27T15:10:11+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "4469940a-1149-4598-8775-6da79f03bdaf",
+   "attributes": {
+    "volume": null,
+    "chapter": "1195",
+    "title": "\"Fraqueza\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001226",
+    "isUnavailable": false,
+    "readableAt": "2026-10-11T15:10:55+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "e441eee8-86b7-43c6-94d9-fe9bc4f2554a",
+   "attributes": {
+    "volume": null,
+    "chapter": "1196",
+    "title": "\"O Amor de Quem Quer Morrer Não Vale Nada\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001227",
+    "isUnavailable": false,
+    "readableAt": "2026-10-18T15:11:28+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "b5dd0076-9517-4e7b-8d56-aa3e5e48904a",
+   "attributes": {
+    "volume": null,
+    "chapter": "1197",
+    "title": "\"Amar é Saber Se Defender\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001258",
+    "isUnavailable": false,
+    "readableAt": "2026-11-01T15:11:14+00:00",
+    "pages": 1
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "5123f28b-60b1-4d42-9aad-b83d7b402db3",
+   "attributes": {
+    "volume": null,
+    "chapter": "1198",
+    "title": "\"A Ilha dos Monstros\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001259",
+    "isUnavailable": false,
+    "readableAt": "2026-11-08T15:11:03+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "bd1e5415-8f6f-43aa-9caf-a098c3228781",
+   "attributes": {
+    "volume": null,
+    "chapter": "1199",
+    "title": "\"O Que Foi Contado de Geração em Geração\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001260",
+    "isUnavailable": false,
+    "readableAt": "2026-11-22T15:10:49+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "95a67466-2a88-4ab0-be6d-23a7fcac717a",
+   "attributes": {
+    "volume": null,
+    "chapter": "1200",
+    "title": "“A Carta de Lily”",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001261",
+    "isUnavailable": false,
+    "readableAt": "2026-11-29T15:10:32+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "36d6167c-6a91-449a-b29f-50fde32ea21b",
+   "attributes": {
+    "volume": null,
+    "chapter": "1201",
+    "title": "\"Shuri\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001298",
+    "isUnavailable": false,
+    "readableAt": "2026-12-06T15:10:42+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "8fcea5ec-8ef0-4620-8bc7-d13d076ef178",
+   "attributes": {
+    "volume": null,
+    "chapter": "1202",
+    "title": "\"Eu Quero Viver\"",
+    "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/5001299",
+    "isUnavailable": false,
+    "readableAt": "2026-12-20T15:10:31+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+     "type": "manga"
+    }
+   ]
+  }
+ ],
+ "limit": 100,
+ "offset": 0,
+ "total": 18
+}

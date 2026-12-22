@@ -77,6 +77,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
+import mangaapp.source.mangaplus.isReadOnSite
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.core.common.preference.toggle
 import tachiyomi.core.common.util.system.logcat
@@ -350,6 +351,10 @@ class ReaderViewModel(
                 val manga = getManga.await(mangaId) ?: error("Requested manga of id $mangaId not found")
                 val source = sourceManager.getOrStub(manga.source)
                 incognitoMode = getIncognitoState.await(manga.source)
+                if (source is HttpSource && isReadOnSite(source.id)) {
+                    openOnSite(manga, source)
+                    return@withContext
+                }
                 mutableState.update { it.copy(manga = manga, source = source) }
                 if (chapterId == -1L) chapterId = initialChapterId
 
@@ -373,6 +378,24 @@ class ReaderViewModel(
                 mutableState.update { it.copy(initError = e) }
             }
         }
+    }
+
+    /**
+     * Hands the chapter over to the reader of the source's site. The app can't follow the pages there, so opening the
+     * chapter counts as reading it.
+     */
+    private suspend fun openOnSite(manga: Manga, source: HttpSource) {
+        val chapter = getChaptersByMangaId.await(manga.id).find { it.id == initialChapterId }
+            ?: error("Requested chapter of id $initialChapterId not found in chapter list")
+
+        if (!incognitoMode) {
+            upsertHistory.await(HistoryUpdate(chapter.id, Clock.System.now(), 0))
+            updateChapter.await(ChapterUpdate(chapter.id) { read = true })
+            if (trackPreferences.autoUpdateTrack.get()) {
+                appScope.launch { trackChapter.await(context, manga.id, chapter.chapterNumber) }
+            }
+        }
+        eventChannel.send(Event.OpenSite(source.getChapterUrl(chapter.toSChapter()), manga.title))
     }
 
     /**
@@ -1137,6 +1160,7 @@ class ReaderViewModel(
     sealed interface Event {
         data object ReloadViewerChapters : Event
         data object PageChanged : Event
+        data class OpenSite(val url: String, val title: String) : Event
         data class SetOrientation(val orientation: Int) : Event
         data class SetCoverResult(val result: SetAsCoverResult) : Event
 
