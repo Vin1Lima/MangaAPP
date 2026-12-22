@@ -34,6 +34,10 @@ jobs:
             echo "Falta o que mudou na versão ${GITHUB_REF_NAME#v} em CHANGELOG.md."
             exit 1
           fi
+          if ! grep -qF "/$GITHUB_REF_NAME/MangaAPP-${GITHUB_REF_NAME#v}.apk" README.md; then
+            echo "O botão de download do README.md ainda aponta para outra versão."
+            exit 1
+          fi
       - name: Pacotes do Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
       - name: Testes e app ainda sem a assinatura definitiva

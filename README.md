@@ -2,7 +2,11 @@
 
 Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](https://github.com/mihonapp/mihon), o sucessor do Tachiyomi.
 
-**[Baixar a versão mais recente](https://github.com/Vin1Lima/MangaAPP/releases/latest)**: escolha o `MangaAPP-<versão>.apk`, abra o arquivo no celular e permita a instalação.
+<p>
+  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.0.0/MangaAPP-1.0.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
+</p>
+
+Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. As outras versões ficam em [Releases](https://github.com/Vin1Lima/MangaAPP/releases).
 
 - MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Navegar > Filtrar)
 - Biblioteca com categorias, histórico e contador de capítulos não lidos
@@ -34,7 +38,8 @@ Para publicar uma versão:
 
 1. Em `app/build.gradle.kts`, aumente `versionName` (por exemplo, `1.0.1`) e `versionCode` (sempre maior que o anterior).
 2. Em `CHANGELOG.md`, escreva o que mudou embaixo de um título com o número da versão (`## 1.0.1`).
-3. Envie a mudança e depois uma tag com o mesmo número:
+3. No botão do topo deste README, troque a versão nos dois pontos do endereço.
+4. Envie a mudança e depois uma tag com o mesmo número:
 
 ```powershell
 git tag v1.0.1

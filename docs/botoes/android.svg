@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="72" viewBox="0 0 260 72" role="img" aria-label="Baixar para Android">
+  <title>Baixar para Android</title>
+  <rect x="1" y="1" width="258" height="70" rx="14" fill="#17181d" stroke="#ffc65c" stroke-width="2"/>
+  <path d="M31 33.5l-7-12M51 33.5l7-12" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M20 50a21 21 0 0 1 42 0z" fill="#3ddc84"/>
+  <circle cx="31.5" cy="40.5" r="2.4" fill="#17181d"/>
+  <circle cx="50.5" cy="40.5" r="2.4" fill="#17181d"/>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="78" y="33" font-size="19" font-weight="700" fill="#ffffff">Android</text>
+    <text x="78" y="53" font-size="13" fill="#c9c5bb">Baixar o app (.apk)</text>
+  </g>
+</svg>
