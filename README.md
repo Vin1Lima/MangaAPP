@@ -10,6 +10,7 @@ Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. A
 
 - MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Navegar > Filtrar)
 - MANGA Plus em português: o catálogo aparece no app e os capítulos abrem no leitor oficial do site
+- NamiComi em português: quadrinhos publicados pelos próprios criadores, também lidos no site oficial
 - Biblioteca com categorias, histórico e contador de capítulos não lidos
 - Leitor nas duas direções e em rolagem vertical (webtoon)
 - Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
@@ -54,6 +55,8 @@ Guarde uma cópia da chave e da senha fora do computador. Sem elas, não dá mai
 ## Onde fica cada coisa
 - `app/src/main/java/mangaapp/source/mangadex`: fonte MangaDex
 - `app/src/main/java/mangaapp/source/mangaplus`: fonte MANGA Plus
+- `app/src/main/java/mangaapp/source/namicomi`: fonte NamiComi
+- `app/src/main/java/mangaapp/source/officialsite`: parte comum das fontes lidas no site oficial
 - `app/src/main/java/eu/kanade/presentation/theme/colorscheme/TachiyomiColorScheme.kt`: cores do tema padrão
 - `docs/superpowers/specs`: decisões do projeto
 
@@ -64,6 +67,9 @@ O app credita o MangaDex e os grupos de tradução. As regras do site proíbem a
 A lista de obras e capítulos vem da API do MangaDex, e a leitura acontece no site oficial, dentro do app. Por isso não há download nem leitura sem internet, e abrir um capítulo já o marca como lido.
 
 O site mantém abertos os 3 primeiros capítulos e, nas séries em andamento, também os 3 últimos. O app mostra só esses. As obras liberadas do começo ao fim ficam na lista `FULLY_OPEN` de `MangaPlusParser.kt`, que precisa ser atualizada à mão.
+
+## NamiComi
+Funciona como o MANGA Plus: lista do MangaDex, leitura no site, sem download. Os termos da NamiComi proíbem consultas automáticas ao site, então o app não usa a API dela e só mostra as obras que o MangaDex lista.
 
 ## Contas do MyAnimeList, AniList e outros
 O login usa os cadastros do Mihon nesses serviços. Se o Mihon também estiver instalado, escolha o MangaAPP quando o Android perguntar qual app abrir.

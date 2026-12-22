@@ -1,0 +1,161 @@
+{
+ "data": [
+  {
+   "id": "1be324c2-ceb8-4cdc-a010-4d8b53497a10",
+   "attributes": {
+    "volume": null,
+    "chapter": "3",
+    "title": "O anexo",
+    "externalUrl": "https://namicomi.com/c/9zMeT2Se?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2026-12-07T15:00:39+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "42dab927-c4ae-479f-b997-223db354afd9",
+   "attributes": {
+    "volume": null,
+    "chapter": "3.5",
+    "title": "Superbia",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/SabcfBbi?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-11T15:07:26+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "a8d88276-d1c6-4a49-b945-a748cb280044",
+   "attributes": {
+    "volume": null,
+    "chapter": "2.6",
+    "title": "Luxuria + Ira",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/8b4ANvcZ?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-10T14:02:47+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "bf64d5ea-1b46-44b2-a673-d3db3b9f974c",
+   "attributes": {
+    "volume": null,
+    "chapter": "2.5",
+    "title": "Acedia + Avaritia",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/4yMijej5?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-09T18:05:58+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "5259b2b3-b047-4aeb-9d3c-ce74ebc5e840",
+   "attributes": {
+    "volume": null,
+    "chapter": "2",
+    "title": "Nobres caídos",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/bVsXgs8v?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-09T12:05:20+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "e7ff163e-ca04-4bdf-865d-b51c59f4ad87",
+   "attributes": {
+    "volume": null,
+    "chapter": "1.5",
+    "title": "Invidia",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/RFEPVvXe?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-08T23:02:25+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  },
+  {
+   "id": "23568540-55f2-4b3a-98a6-8f761873249d",
+   "attributes": {
+    "volume": null,
+    "chapter": "1",
+    "title": "(Re)união",
+    "externalUrl": "https://namicomi.com/pt-br/chapter/kN7Wx9MJ?utm_source=md",
+    "isUnavailable": false,
+    "readableAt": "2025-03-08T15:01:57+00:00",
+    "pages": 0
+   },
+   "relationships": [
+    {
+     "id": "9771ebfe-204f-41f9-8ff5-0f9e0ba38009",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "fd0bc070-7228-45b8-a9ba-d25f0a11e867",
+     "type": "manga"
+    }
+   ]
+  }
+ ],
+ "limit": 100,
+ "offset": 0,
+ "total": 7
+}

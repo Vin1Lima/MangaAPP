@@ -1,11 +1,11 @@
-package mangaapp.source.mangaplus
+package mangaapp.source.officialsite
 
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
-class MangaPlusRequestsTest {
+class OfficialSiteRequestsTest {
 
-    private val requests = MangaPlusRequests()
+    private val requests = OfficialSiteRequests(group = "grupo", openingChapters = listOf("none", "1"))
 
     @Test
     fun `catalogue asks for the opening chapters of the official group in portuguese`() {
@@ -13,10 +13,9 @@ class MangaPlusRequestsTest {
 
         url.encodedPath shouldBe "/chapter"
         url.queryParameter("offset") shouldBe "100"
-        url.queryParameterValues("groups[]") shouldBe listOf("4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb")
+        url.queryParameterValues("groups[]") shouldBe listOf("grupo")
         url.queryParameterValues("translatedLanguage[]") shouldBe listOf("pt-br")
-        // Not every series has its first chapter registered as 1
-        url.queryParameterValues("chapter[]") shouldBe listOf("1", "2")
+        url.queryParameterValues("chapter[]") shouldBe listOf("none", "1")
         url.queryParameter("includeExternalUrl") shouldBe "1"
     }
 
@@ -48,7 +47,7 @@ class MangaPlusRequestsTest {
 
         url.queryParameter("manga") shouldBe "id"
         url.queryParameter("offset") shouldBe "100"
-        url.queryParameterValues("groups[]") shouldBe listOf("4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb")
+        url.queryParameterValues("groups[]") shouldBe listOf("grupo")
         url.queryParameter("chapter[]") shouldBe null
     }
 }

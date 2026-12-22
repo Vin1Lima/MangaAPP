@@ -1,7 +1,7 @@
 package eu.kanade.tachiyomi.source
 
 import android.content.Context
-import mangaapp.source.mangaplus.isReadOnSite
+import mangaapp.source.officialsite.isReadOnSite
 import mihon.app.di.appGraph
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.source.local.isLocal
