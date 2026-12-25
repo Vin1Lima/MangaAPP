@@ -38,8 +38,8 @@ android {
         applicationId = "com.vin1lima.mangaapp"
 
         // Migrations inherited from Mihon use its numbers, so this must stay above any of them
-        versionCode = 43
-        versionName = "1.3.0"
+        versionCode = 44
+        versionName = "1.4.0"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")

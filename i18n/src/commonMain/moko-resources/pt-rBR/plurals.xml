@@ -115,4 +115,24 @@
         <item quantity="many">%1$d atualizações falharam</item>
         <item quantity="other">%1$d atualizações falharam</item>
     </plurals>
+    <plurals name="work_source_count">
+        <item quantity="one">%d fonte</item>
+        <item quantity="many">%d fontes</item>
+        <item quantity="other">%d fontes</item>
+    </plurals>
+    <plurals name="read_options_behind">
+        <item quantity="one">%d capítulo de atraso</item>
+        <item quantity="many">%d capítulos de atraso</item>
+        <item quantity="other">%d capítulos de atraso</item>
+    </plurals>
+    <plurals name="read_options_search_other_names">
+        <item quantity="one">Procurar em mais %d fonte por outros nomes</item>
+        <item quantity="many">Procurar em mais %d fontes por outros nomes</item>
+        <item quantity="other">Procurar em mais %d fontes por outros nomes</item>
+    </plurals>
+    <plurals name="sources_not_responding">
+        <item quantity="one">%d fonte não respondeu</item>
+        <item quantity="many">%d fontes não responderam</item>
+        <item quantity="other">%d fontes não responderam</item>
+    </plurals>
 </resources>

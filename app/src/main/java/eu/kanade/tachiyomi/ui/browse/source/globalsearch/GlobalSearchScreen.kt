@@ -1,9 +1,11 @@
 package eu.kanade.tachiyomi.ui.browse.source.globalsearch
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -14,7 +16,10 @@ import eu.kanade.presentation.browse.GlobalSearchScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceScreen
 import eu.kanade.tachiyomi.ui.manga.MangaScreen
+import mangaapp.search.ReadOptionsScreen
+import tachiyomi.core.common.preference.toggle
 import tachiyomi.presentation.core.screens.LoadingScreen
+import tachiyomi.presentation.core.util.collectAsState
 
 class GlobalSearchScreen(
     val searchQuery: String = "",
@@ -52,6 +57,23 @@ class GlobalSearchScreen(
                     else -> showSingleLoadingScreen = false
                 }
             }
+            return
+        }
+
+        val workSearch = viewModel.workSearch
+        val workState = workSearch?.state?.collectAsState()?.value
+        val searchByManga by viewModel.searchByManga.collectAsState()
+        val worksListState = key(state.submittedQuery) { rememberLazyListState() }
+        val opened = workState?.opened
+
+        if (workSearch != null && searchByManga && opened != null) {
+            ReadOptionsScreen(
+                opened = opened,
+                favorites = workState.favorites,
+                navigateUp = workSearch::close,
+                onClickOption = { navigator.push(MangaScreen(it.id, true)) },
+                onSearchOtherNames = workSearch::searchOtherNames,
+            )
         } else {
             GlobalSearchScreen(
                 state = state,
@@ -66,6 +88,13 @@ class GlobalSearchScreen(
                 },
                 onClickItem = { navigator.push(MangaScreen(it.id, true)) },
                 onLongClickItem = { navigator.push(MangaScreen(it.id, true)) },
+                works = workState?.works.orEmpty(),
+                favorites = workState?.favorites.orEmpty(),
+                onRetryFailed = viewModel::retryFailed,
+                searchByManga = searchByManga.takeIf { workSearch != null },
+                onToggleSearchByManga = viewModel.searchByManga::toggle,
+                worksListState = worksListState,
+                onClickWork = { workSearch?.open(it) },
             )
         }
     }

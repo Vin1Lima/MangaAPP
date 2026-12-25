@@ -160,4 +160,17 @@ class MangaDexParserTest {
             (genres - filterNames.toSet()) shouldBe emptyList()
         }
     }
+
+    @Test
+    fun `lists the names of a work with the one in the language as title`() {
+        val body = """{"data":[{"id":"x","attributes":{"title":{"ja-ro":"Shingeki no Kyojin"},"altTitles":[
+            {"en":"Attack on Titan"},{"ja-ro":"SnK"},{"pt-br":"Ataque dos titãs"}]}},
+            {"id":"sem-nome","attributes":{"title":[],"altTitles":[]}}],"limit":20,"offset":0,"total":2}"""
+
+        val work = portuguese.knownWorks(body).works.single()
+
+        work.title shouldBe "Ataque dos titãs"
+        work.names shouldContainExactly listOf("Shingeki no Kyojin", "Attack on Titan", "SnK", "Ataque dos titãs")
+        work.searchNames shouldContainExactly listOf("Ataque dos titãs", "Attack on Titan", "Shingeki no Kyojin")
+    }
 }

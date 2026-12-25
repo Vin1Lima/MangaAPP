@@ -993,4 +993,20 @@
     <string name="ext_pack_hide">Ocultar</string>
     <string name="crash_screen_description_logs">%s teve um erro inesperado. Salve os registros de travamento e envie para quem te passou o app.</string>
     <string name="onboarding_guides_mangadex">Novo no %s? O MangaDex já vem pronto para usar: abra a aba Navegar e escolha um mangá.</string>
+    <string name="search_by_manga">Por mangá</string>
+    <string name="search_manga_in_all_sources">Pesquisar mangá em todas as fontes</string>
+    <string name="read_options_title">Onde ler</string>
+    <string name="read_options_checking">Avaliando %1$d de %2$d fontes…</string>
+    <string name="read_options_explanation">A nota considera capítulos, atualização, idioma, lançamento oficial e velocidade.</string>
+    <string name="read_options_best">★ Melhor</string>
+    <string name="read_options_loading">Conferindo os capítulos…</string>
+    <string name="read_options_failed">Não respondeu agora</string>
+    <string name="read_options_official">oficial</string>
+    <string name="read_options_on_device">neste aparelho</string>
+    <string name="read_options_up_to">%1$s, até o %2$s</string>
+    <string name="read_options_on_site">abre no site</string>
+    <string name="read_options_slow">demora a responder</string>
+    <string name="read_options_searching">Procurando por outros nomes: %1$d de %2$d fontes…</string>
+    <string name="read_options_searched">Busca por outros nomes concluída.</string>
+    <string name="read_options_shared_title">Mais de uma obra tem este título. Confira a capa antes de ler.</string>
 </resources>

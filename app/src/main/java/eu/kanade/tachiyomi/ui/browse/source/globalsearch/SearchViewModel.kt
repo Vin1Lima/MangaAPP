@@ -64,6 +64,8 @@ abstract class SearchViewModel(
             { (map[it] as? SearchItemResult.Success)?.isEmpty ?: true },
             { "${it.id}" !in pinnedSources },
             { "${it.name.lowercase()} (${it.lang})" },
+            // Sources that compare as equal would replace each other in the map
+            { it.id },
         )
     }
 
@@ -137,6 +139,9 @@ abstract class SearchViewModel(
         this.lastSourceFilter = sourceFilter
 
         searchJob?.cancel()
+        state.update {
+            it.copy(submittedQuery = query, items = if (sameQuery) it.items else emptyMap(), hasSources = false)
+        }
 
         searchJob = viewModelScope.launch(Dispatchers.IO) {
             val sources = getSelectedSources()
@@ -178,6 +183,11 @@ abstract class SearchViewModel(
                         if (isActive) {
                             updateItem(source, SearchItemResult.Error(e))
                         }
+                    } catch (e: LinkageError) {
+                        // From an extension made for another version of the app
+                        if (isActive) {
+                            updateItem(source, SearchItemResult.Error(e))
+                        }
                     }
                 }
             }
@@ -185,11 +195,19 @@ abstract class SearchViewModel(
         }
     }
 
+    /** Asks again only the sources that failed. */
+    fun retryFailed() {
+        state.update { state -> state.copy(items = state.items.filterValues { it !is SearchItemResult.Error }) }
+        lastSourceFilter = null
+        search()
+    }
+
     private fun updateItems(items: Map<Source, SearchItemResult>) {
         state.update {
             it.copy(
                 items = items
                     .toSortedMap(sortComparator(items)),
+                hasSources = true,
             )
         }
     }
@@ -218,6 +236,10 @@ abstract class SearchViewModel(
     data class State(
         val from: Manga? = null,
         val searchQuery: String? = null,
+        // What the results are for, while searchQuery follows what is being typed
+        val submittedQuery: String? = null,
+        // Whether items already has the sources of this search, which may be none
+        val hasSources: Boolean = false,
         val sourceFilter: SourceFilter = SourceFilter.PinnedOnly,
         val onlyShowHasResults: Boolean = false,
         val items: Map<Source, SearchItemResult> = mapOf(),
@@ -225,6 +247,8 @@ abstract class SearchViewModel(
     ) {
         val progress: Int = items.count { it.value !is SearchItemResult.Loading }
         val total: Int = items.size
+        val failed: Int = items.count { it.value is SearchItemResult.Error }
+        val isSearching: Boolean = submittedQuery != null && (!hasSources || progress < total)
         val filteredItems = items.filter { (_, result) -> result.isVisible(onlyShowHasResults) }
     }
 

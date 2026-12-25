@@ -114,4 +114,20 @@
         <item quantity="one">%1$d update failed</item>
         <item quantity="other">%1$d updates failed</item>
     </plurals>
+    <plurals name="work_source_count">
+        <item quantity="one">%d source</item>
+        <item quantity="other">%d sources</item>
+    </plurals>
+    <plurals name="read_options_behind">
+        <item quantity="one">%d chapter behind</item>
+        <item quantity="other">%d chapters behind</item>
+    </plurals>
+    <plurals name="read_options_search_other_names">
+        <item quantity="one">Search %d more source by other names</item>
+        <item quantity="other">Search %d more sources by other names</item>
+    </plurals>
+    <plurals name="sources_not_responding">
+        <item quantity="one">%d source didn\'t respond</item>
+        <item quantity="other">%d sources didn\'t respond</item>
+    </plurals>
 </resources>

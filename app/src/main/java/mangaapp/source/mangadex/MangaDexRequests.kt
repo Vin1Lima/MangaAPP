@@ -41,6 +41,16 @@ internal class MangaDexRequests(private val language: String) {
         }
     }
 
+    /** Every work with this name, also those without chapters in MangaDex. */
+    fun titles(query: String, order: String): HttpUrl = "$API_URL/manga".toHttpUrl().newBuilder().apply {
+        addQueryParameter("limit", TITLES_PAGE_SIZE.toString())
+        addQueryParameter("title", query.trim())
+        addQueryParameter("order[$order]", "desc")
+        // There can be dozens of them with the name of a popular work
+        addQueryParameter("excludedTags[]", DOUJINSHI_TAG)
+        ratings(DEFAULT_RATINGS)
+    }.build()
+
     fun latestChapters(page: Int): HttpUrl = "$API_URL/chapter".toHttpUrl().newBuilder().apply {
         page(page, LATEST_PAGE_SIZE)
         addQueryParameter("translatedLanguage[]", language)
@@ -103,6 +113,8 @@ internal class MangaDexRequests(private val language: String) {
         const val API_URL = "https://api.mangadex.org"
         const val FEED_PAGE_SIZE = 500
         private const val MANGA_PAGE_SIZE = 20
+        private const val TITLES_PAGE_SIZE = 100
+        private const val DOUJINSHI_TAG = "b13b2a48-c720-44a9-9c77-39c9979373fb"
         private const val LATEST_PAGE_SIZE = 100
         private val DEFAULT_RATINGS = listOf("safe", "suggestive")
     }

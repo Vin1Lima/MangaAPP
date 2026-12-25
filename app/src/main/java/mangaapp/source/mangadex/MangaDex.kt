@@ -13,6 +13,8 @@ import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import eu.kanade.tachiyomi.source.online.HttpSource
+import mangaapp.search.KnownWork
+import mangaapp.search.TitleCatalogue
 import okhttp3.CacheControl
 import okhttp3.Call
 import okhttp3.Callback
@@ -34,7 +36,7 @@ internal class MangaDex(
     override val lang: String,
     private val apiLanguage: String,
     private val http: MangaDexHttp,
-) : HttpSource() {
+) : HttpSource(), TitleCatalogue {
 
     override val name = "MangaDex"
     override val baseUrl = "https://mangadex.org"
@@ -52,6 +54,14 @@ internal class MangaDex(
 
     override suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage =
         parser.mangaList(fetch(requests.search(page, query, filters)))
+
+    override suspend fun findWorks(query: String): List<KnownWork> {
+        val popular = parser.knownWorks(fetch(requests.titles(query, order = "followedCount")))
+        if (!popular.hasNextPage) return popular.works
+        // The name is so common that the work searched may not be among the popular ones
+        val relevant = parser.knownWorks(fetch(requests.titles(query, order = "relevance")))
+        return (popular.works + relevant.works).distinctBy { it.id }
+    }
 
     override suspend fun getLatestUpdates(page: Int): MangasPage {
         val (ids, hasNextPage) = parser.latestMangaIds(fetch(requests.latestChapters(page)))

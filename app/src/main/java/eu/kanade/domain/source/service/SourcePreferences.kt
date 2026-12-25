@@ -79,6 +79,8 @@ class SourcePreferences(
         false,
     )
 
+    val searchByManga: Preference<Boolean> = preferenceStore.getBoolean("search_by_manga", true)
+
     val migrationSources: Preference<List<Long>> = preferenceStore.getLongArray("migration_sources", emptyList())
 
     val migrationFlags: Preference<Set<MigrationFlag>> = preferenceStore.getObjectFromInt(

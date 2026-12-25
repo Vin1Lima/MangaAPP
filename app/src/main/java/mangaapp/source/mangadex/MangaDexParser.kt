@@ -5,6 +5,8 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import kotlinx.serialization.json.Json
+import mangaapp.search.KnownWork
+import mangaapp.search.normalizeTitle
 import java.time.OffsetDateTime
 
 /**
@@ -16,11 +18,35 @@ internal class MangaDexParser(private val language: String) {
 
     private val isPortuguese = language.startsWith("pt")
 
+    class KnownWorks(val works: List<KnownWork>, val hasNextPage: Boolean)
+
     class ChapterFeed(val chapters: List<SChapter>, val hasNextPage: Boolean)
 
     fun mangaList(body: String): MangasPage {
         val response = json.decodeFromString<ListDto<MangaDto>>(body)
         return MangasPage(response.data.map(::manga), response.hasNextPage)
+    }
+
+    /** The names of each work, to recognize it in other sources. */
+    fun knownWorks(body: String): KnownWorks {
+        val response = json.decodeFromString<ListDto<MangaDto>>(body)
+        val works = response.data.mapNotNull { dto ->
+            val mainTitle = dto.attributes.title.localized()
+            val names = (listOf(mainTitle) + dto.attributes.altTitles.map { it.localized() })
+                .flatMap { it.entries }
+                .filter { it.value.isNotBlank() }
+            fun name(language: String) = names.find { it.key == language }?.value
+
+            val mainName = names.firstOrNull()?.value ?: return@mapNotNull null
+            KnownWork(
+                id = dto.id,
+                title = name(language) ?: name("en") ?: mainName,
+                names = names.map { it.value }.distinct(),
+                searchNames = listOfNotNull(name(language), name("en"), mainName)
+                    .distinctBy(::normalizeTitle),
+            )
+        }
+        return KnownWorks(works, response.hasNextPage)
     }
 
     fun mangaDetails(body: String): SManga =

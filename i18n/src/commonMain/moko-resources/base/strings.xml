@@ -1113,4 +1113,20 @@
     <string name="ext_pack_hide">Hide</string>
     <string name="crash_screen_description_logs">%s ran into an unexpected error. Save the crash logs and send them to whoever gave you the app.</string>
     <string name="onboarding_guides_mangadex">New to %s? MangaDex is ready to use: open the Browse tab and pick a manga.</string>
+    <string name="search_by_manga">By manga</string>
+    <string name="search_manga_in_all_sources">Search manga in all sources</string>
+    <string name="read_options_title">Where to read</string>
+    <string name="read_options_checking">Rating %1$d of %2$d sources…</string>
+    <string name="read_options_explanation">The rating considers chapters, updates, language, official releases and speed.</string>
+    <string name="read_options_best">★ Best</string>
+    <string name="read_options_loading">Checking chapters…</string>
+    <string name="read_options_failed">Not responding right now</string>
+    <string name="read_options_official">official</string>
+    <string name="read_options_on_device">on this device</string>
+    <string name="read_options_up_to">%1$s, up to ch. %2$s</string>
+    <string name="read_options_on_site">opens on the site</string>
+    <string name="read_options_slow">slow to respond</string>
+    <string name="read_options_searching">Searching by other names: %1$d of %2$d sources…</string>
+    <string name="read_options_searched">Finished searching by other names.</string>
+    <string name="read_options_shared_title">More than one work has this title. Check the cover before reading.</string>
 </resources>

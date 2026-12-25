@@ -73,4 +73,15 @@ class MangaDexRequestsTest {
         requests.search(1, "x", filters).queryParameter("order[relevance]") shouldBe "desc"
         requests.search(1, "", filters).queryParameter("order[followedCount]") shouldBe "desc"
     }
+
+    @Test
+    fun `names are looked up also for works without chapters`() {
+        val url = requests.titles(" ataque dos titãs ", order = "followedCount")
+
+        url.queryParameter("title") shouldBe "ataque dos titãs"
+        url.queryParameter("order[followedCount]") shouldBe "desc"
+        url.queryParameter("hasAvailableChapters") shouldBe null
+        url.queryParameter("availableTranslatedLanguage[]") shouldBe null
+        url.queryParameterValues("contentRating[]") shouldContainExactlyInAnyOrder listOf("safe", "suggestive")
+    }
 }

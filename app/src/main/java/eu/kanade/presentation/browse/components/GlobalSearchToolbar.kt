@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import eu.kanade.presentation.components.SearchToolbar
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Book
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.icons.materialsymbols.rounded.Keep
@@ -47,6 +48,8 @@ fun GlobalSearchToolbar(
     onlyShowHasResults: Boolean,
     onToggleResults: () -> Unit,
     scrollBehavior: TopAppBarScrollBehavior,
+    searchByManga: Boolean? = null,
+    onToggleSearchByManga: () -> Unit = {},
 ) {
     Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
         Box {
@@ -75,6 +78,26 @@ fun GlobalSearchToolbar(
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (searchByManga != null) {
+                FilterChip(
+                    selected = searchByManga,
+                    onClick = onToggleSearchByManga,
+                    leadingIcon = {
+                        Icon(
+                            imageVector = MaterialSymbols.Rounded.Book,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(FilterChipDefaults.IconSize),
+                        )
+                    },
+                    label = {
+                        Text(text = stringResource(MR.strings.search_by_manga))
+                    },
+                )
+
+                VerticalDivider(modifier = Modifier.height(FilterChipDefaults.Height))
+            }
+
             // TODO: make this UX better; it only applies when triggering a new search
             if (!hideSourceFilter) {
                 FilterChip(
@@ -108,9 +131,13 @@ fun GlobalSearchToolbar(
                     },
                 )
 
-                VerticalDivider(modifier = Modifier.height(FilterChipDefaults.Height))
+                if (searchByManga != true) {
+                    VerticalDivider(modifier = Modifier.height(FilterChipDefaults.Height))
+                }
             }
 
+            // Every manga listed has results
+            if (searchByManga == true) return@Row
             FilterChip(
                 selected = onlyShowHasResults,
                 onClick = { onToggleResults() },

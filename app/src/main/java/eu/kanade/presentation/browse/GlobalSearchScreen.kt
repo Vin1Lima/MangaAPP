@@ -2,6 +2,7 @@ package eu.kanade.presentation.browse
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -15,6 +16,8 @@ import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import eu.kanade.tachiyomi.util.system.LocaleHelper
+import mangaapp.search.Work
+import mangaapp.search.WorkList
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.presentation.core.components.material.Scaffold
 
@@ -30,6 +33,14 @@ fun GlobalSearchScreen(
     onClickSource: (Source) -> Unit,
     onClickItem: (Manga) -> Unit,
     onLongClickItem: (Manga) -> Unit,
+    works: List<Work>,
+    favorites: Set<Long>,
+    onRetryFailed: () -> Unit,
+    // Null when only the results by source make sense
+    searchByManga: Boolean?,
+    onToggleSearchByManga: () -> Unit,
+    worksListState: LazyListState,
+    onClickWork: (Work) -> Unit,
 ) {
     Scaffold(
         topBar = { scrollBehavior ->
@@ -45,10 +56,27 @@ fun GlobalSearchScreen(
                 onChangeSearchFilter = onChangeSearchFilter,
                 onlyShowHasResults = state.onlyShowHasResults,
                 onToggleResults = onToggleResults,
+                searchByManga = searchByManga,
+                onToggleSearchByManga = onToggleSearchByManga,
                 scrollBehavior = scrollBehavior,
             )
         },
     ) { paddingValues ->
+        if (searchByManga == true) {
+            if (state.submittedQuery != null) {
+                WorkList(
+                    works = works,
+                    favorites = favorites,
+                    isSearching = state.isSearching,
+                    failedSources = state.failed,
+                    onRetryFailed = onRetryFailed,
+                    listState = worksListState,
+                    contentPadding = paddingValues,
+                    onClickWork = onClickWork,
+                )
+            }
+            return@Scaffold
+        }
         GlobalSearchContent(
             items = state.filteredItems,
             contentPadding = paddingValues,

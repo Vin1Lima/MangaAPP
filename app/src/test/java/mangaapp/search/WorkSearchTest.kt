@@ -1,0 +1,235 @@
+package mangaapp.search
+
+import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.model.FilterList
+import eu.kanade.tachiyomi.source.model.MangasPage
+import eu.kanade.tachiyomi.source.model.Page
+import eu.kanade.tachiyomi.source.model.SChapter
+import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.model.SMangaUpdate
+import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
+import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
+import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.shouldBe
+import io.mockk.coEvery
+import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Test
+import tachiyomi.domain.manga.interactor.NetworkToLocalManga
+import tachiyomi.domain.manga.model.Manga
+import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
+
+class WorkSearchTest {
+
+    private class FakeSource(
+        override val name: String,
+        private val titles: List<String> = emptyList(),
+        private val chapters: suspend () -> Int,
+    ) : Source {
+        override val id = name.hashCode().toLong()
+        override val lang = "pt-BR"
+        override val supportsLatest = false
+        val checks = AtomicInteger()
+
+        override suspend fun getPopularManga(page: Int): MangasPage = error("not used")
+        override suspend fun getLatestUpdates(page: Int): MangasPage = error("not used")
+        override suspend fun getPageList(chapter: SChapter): List<Page> = error("not used")
+
+        override suspend fun getSearchManga(page: Int, query: String, filters: FilterList) = MangasPage(
+            titles.filter { it.contains(query, ignoreCase = true) }.map {
+                SManga.create().apply {
+                    url = "/$it"
+                    title = it
+                }
+            },
+            hasNextPage = false,
+        )
+
+        override suspend fun getMangaUpdate(
+            manga: SManga,
+            chapters: List<SChapter>,
+            fetchDetails: Boolean,
+            fetchChapters: Boolean,
+        ): SMangaUpdate {
+            checks.incrementAndGet()
+            val list = List(chapters()) { index ->
+                SChapter.create().apply {
+                    url = "/$index"
+                    // The title of the manga has a number too
+                    if (this@FakeSource.name != "Sem nome") name = "Kaiju No. 8 Capítulo ${index + 1}"
+                    chapter_number = -1f
+                }
+            }
+            return SMangaUpdate(manga, list)
+        }
+    }
+
+    private val scope = CoroutineScope(Dispatchers.Default)
+    private val ids = AtomicLong()
+    private val networkToLocalManga = mockk<NetworkToLocalManga> {
+        coEvery { this@mockk.invoke(any<List<Manga>>()) } answers {
+            firstArg<List<Manga>>().map { it.copy(id = ids.incrementAndGet()) }
+        }
+    }
+    private val search = MutableStateFlow(SearchViewModel.State())
+    private val favorites = MutableStateFlow(emptySet<Long>())
+    private val known = KnownWork(
+        id = "aot",
+        title = "Ataque dos titãs",
+        names = listOf("Shingeki no Kyojin", "Attack on Titan", "Ataque dos titãs"),
+        searchNames = listOf("Ataque dos titãs", "Attack on Titan", "Shingeki no Kyojin"),
+    )
+    private val catalogueCalls = AtomicInteger()
+    private val catalogue = object : TitleCatalogue {
+        // Fails the first time, like a phone that has just woken up
+        override suspend fun findWorks(query: String) =
+            if (catalogueCalls.incrementAndGet() == 1) throw IOException() else listOf(known)
+    }
+    private val workSearch = WorkSearch(scope, search, networkToLocalManga, favorites) { catalogue }
+
+    @AfterEach
+    fun tearDown() = scope.cancel()
+
+    private fun found(source: Source, vararg titles: String) = source to SearchItemResult.Success(
+        titles.map { Manga.create().copy(id = ids.incrementAndGet(), source = source.id, title = it) },
+    )
+
+    private fun submit(query: String, vararg results: Pair<Source, SearchItemResult>) = search.update {
+        it.copy(searchQuery = query, submittedQuery = query, items = mapOf(*results))
+    }
+
+    private suspend fun awaitState(condition: (WorkSearch.State) -> Boolean) =
+        withTimeout(10_000) { workSearch.state.first(condition) }
+
+    private fun run(block: suspend () -> Unit) = runBlocking { block() }
+
+    @Test
+    fun `rates the sources of the opened work, including one that answers later`() = run {
+        val few = FakeSource("Poucos") { 5 }
+        val many = FakeSource("Muitos") { 100 }
+        val broken = FakeSource("Quebrada") { throw IOException() }
+        val nameless = FakeSource("Sem nome") { 2 }
+        val outdated = FakeSource("Incompatível") { throw NoSuchMethodError() }
+        val results = arrayOf(
+            found(few, "Shingeki no Kyojin"),
+            found(broken, "Ataque dos Titãs"),
+            found(outdated, "Attack on Titan"),
+            found(nameless, "Attack on Titan"),
+        )
+        submit("attack on titan", *results, many to SearchItemResult.Loading)
+        val work = awaitState { it.works.singleOrNull()?.sourceCount == 4 }.works.single()
+
+        workSearch.open(work)
+        awaitState { it.opened?.checked == 4 }
+        submit("attack on titan", *results, found(many, "Attack on Titan"))
+
+        val opened = awaitState { it.opened?.run { options.size == 5 && checked == 5 } == true }.opened!!
+        opened.options.take(2).map { it.option.source.name } shouldContainExactly listOf("Muitos", "Poucos")
+        opened.options.drop(2).map { it.check }.toSet() shouldBe setOf(SourceCheck.Failed)
+        few.checks.get() shouldBe 1
+    }
+
+    @Test
+    fun `finds more sources by the other names`() = run {
+        val first = FakeSource("Primeira") { 1 }
+        val other = FakeSource("Outra", listOf("Shingeki no Kyojin", "Shingeki no Kyojin: Lost Girls")) { 9 }
+        val without = FakeSource("Sem") { 0 }
+        val late = FakeSource("Atrasada") { 0 }
+        submit(
+            "ataque dos titãs",
+            found(first, "Ataque dos Titãs"),
+            other to SearchItemResult.Success(emptyList()),
+            without to SearchItemResult.Success(emptyList()),
+            late to SearchItemResult.Loading,
+        )
+        workSearch.open(awaitState { it.works.singleOrNull()?.searchNames?.size == 2 }.works.single())
+        awaitState { it.opened?.sourcesLeft == 2 }
+
+        workSearch.searchOtherNames()
+
+        val opened = awaitState {
+            it.opened?.run { !otherNames.isSearching && options.size == 2 && checked == 2 } == true
+        }.opened!!
+        opened.options.map { it.option.manga.title } shouldContainExactly
+            listOf("Shingeki no Kyojin", "Ataque dos Titãs")
+        opened.sourcesLeft shouldBe 0
+        opened.otherNames.asked shouldBe setOf(other.id, without.id)
+
+        // A source that answers later can still be asked
+        search.update { it.copy(items = it.items + (late to SearchItemResult.Success(emptyList()))) }
+        awaitState { it.opened?.sourcesLeft == 1 }
+    }
+
+    @Test
+    fun `leaving stops the checks and coming back starts the unfinished ones again`() = run {
+        val answer = CompletableDeferred<Int>()
+        val slow = FakeSource("Lenta") { answer.await() }
+        val fast = FakeSource("Rápida") { 3 }
+        submit("attack on titan", found(slow, "Attack on Titan"), found(fast, "Attack on Titan"))
+        val work = awaitState { it.works.singleOrNull()?.sourceCount == 2 }.works.single()
+        workSearch.open(work)
+        awaitState { it.opened?.checked == 1 }
+
+        workSearch.close()
+        awaitState { it.opened == null }
+        answer.complete(4)
+        workSearch.open(work)
+
+        awaitState { it.opened?.checked == 2 }
+        slow.checks.get() shouldBe 2
+        fast.checks.get() shouldBe 1
+    }
+
+    @Test
+    fun `a new search closes the opened work`() = run {
+        val source = FakeSource("Fonte") { 1 }
+        submit("attack on titan", found(source, "Attack on Titan"))
+        workSearch.open(awaitState { it.works.isNotEmpty() }.works.single())
+        awaitState { it.opened != null }
+
+        submit("naruto", found(source, "Naruto"))
+
+        awaitState { it.opened == null && it.works.singleOrNull()?.title == "Naruto" }
+    }
+
+    @Test
+    fun `a source that blocks does not hold the next work`() = run {
+        val release = CountDownLatch(1)
+        // Extensions block the thread instead of suspending
+        val stuck = List(10) { FakeSource("Travada $it") { release.await().let { 1 } } }
+        val fine = FakeSource("Boa") { 3 }
+        submit("a", *stuck.map { found(it, "Attack on Titan") }.toTypedArray(), found(fine, "Outra obra"))
+        val works = awaitState { it.works.size == 2 }.works
+        workSearch.open(works.single { it.sourceCount == 10 })
+        awaitState { it.opened != null }
+        delay(200)
+
+        workSearch.close()
+        workSearch.open(works.single { it.sourceCount == 1 })
+
+        try {
+            awaitState { it.opened?.checked == 1 }.opened!!.options.single().score shouldBe 100 - 10
+        } finally {
+            release.countDown()
+        }
+    }
+
+    @Test
+    fun `follows the library`() = run {
+        favorites.value = setOf(7)
+        awaitState { it.favorites == setOf(7L) }
+    }
+}
