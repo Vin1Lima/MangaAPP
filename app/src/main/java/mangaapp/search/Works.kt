@@ -2,14 +2,23 @@ package mangaapp.search
 
 import androidx.compose.runtime.Immutable
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.model.FilterList
 import tachiyomi.domain.manga.model.Manga
 import java.text.Normalizer
 
 /** Gives the names a work is known by, so that sources using different ones can be recognized as the same work. */
 interface TitleCatalogue {
     /** The most popular works come first: a name shared by several works belongs to the first one. */
-    suspend fun findWorks(query: String): List<KnownWork>
+    suspend fun findWorks(query: String, includesAdult: Boolean = false): List<KnownWork>
 }
+
+/** A source that keeps the 18+ works out of its searches until it is asked for them. */
+interface AdultSearch {
+    fun getAdultFilterList(): FilterList
+}
+
+fun Source.getFilterList(includesAdult: Boolean): FilterList =
+    if (includesAdult && this is AdultSearch) getAdultFilterList() else getFilterList()
 
 /**
  * @param title the name to show.

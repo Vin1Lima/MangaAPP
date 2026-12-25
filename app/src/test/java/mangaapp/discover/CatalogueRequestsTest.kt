@@ -53,7 +53,7 @@ class CatalogueRequestsTest {
         fun variables(filter: CatalogueFilter) =
             Json.parseToJsonElement(CatalogueRequests.aniList(filter, 1)).jsonObject["variables"]!!.jsonObject
 
-        variables(CatalogueFilter()).keys shouldBe setOf("page", "sort")
+        variables(CatalogueFilter()).keys shouldBe setOf("page", "sort", "adult")
         variables(filtered).run {
             this["genre"]!!.jsonPrimitive.content shouldBe "Sci-Fi"
             this["country"]!!.jsonPrimitive.content shouldBe "KR"
@@ -100,5 +100,62 @@ class CatalogueRequestsTest {
 
         yaoi.cleared() shouldBe CatalogueFilter(RankingService.Kitsu, CatalogueOrder.TopRated, isYaoi = true)
         yaoi.with(RankingService.AniList).isYaoi shouldBe true
+    }
+
+    private val adult = CatalogueFilter(isYaoi = true, showsAdult = true)
+    private val search = CatalogueFilter(isYaoi = true, query = "ten count")
+
+    private fun aniList(filter: CatalogueFilter) =
+        Json.parseToJsonElement(CatalogueRequests.aniList(filter, 1)).jsonObject["variables"]!!.jsonObject
+
+    @Test
+    fun `adult works only come in yaoi, when turned on or looked for`() {
+        CatalogueFilter(isYaoi = true).includesAdult shouldBe false
+        CatalogueFilter(showsAdult = true, query = "x").includesAdult shouldBe false
+        adult.includesAdult shouldBe true
+        search.includesAdult shouldBe true
+    }
+
+    @Test
+    fun `adult yaoi never brings the ones with minors`() {
+        listOf(adult, search).forEach { filter ->
+            CatalogueRequests.mangaBaka(filter, 1).run {
+                queryParameterValues("not_content_rating") shouldContainExactly emptyList()
+                queryParameterValues("genre_not") shouldContainExactly listOf("lolicon", "shotacon")
+            }
+            aniList(filter).run {
+                containsKey("adult") shouldBe false
+                this["tagsNot"]!!.jsonArray.map { it.jsonPrimitive.content } shouldContainExactly
+                    listOf("Shota", "Loli")
+            }
+            CatalogueRequests.kitsu(filter, 1).queryParameter("filter[categories]") shouldBe "shounen-ai"
+        }
+        aniList(CatalogueFilter())["adult"]!!.jsonPrimitive.content shouldBe "false"
+    }
+
+    @Test
+    fun `each service is asked for the name`() {
+        CatalogueRequests.mangaBaka(search, 1).run {
+            queryParameter("q") shouldBe "ten count"
+            queryParameter("sort_by") shouldBe null
+        }
+        CatalogueRequests.myAnimeList(search, 2).run {
+            encodedPath shouldBe "/v2/manga"
+            queryParameter("q") shouldBe "ten count"
+            queryParameter("nsfw") shouldBe "true"
+            queryParameter("offset") shouldBe "100"
+        }
+        CatalogueRequests.kitsu(search, 1).queryParameter("filter[text]") shouldBe "ten count"
+        aniList(search).run {
+            this["search"]!!.jsonPrimitive.content shouldBe "ten count"
+            this["sort"]!!.jsonArray.single().jsonPrimitive.content shouldBe "SEARCH_MATCH"
+        }
+    }
+
+    @Test
+    fun `clearing the filters keeps the search`() {
+        search.copy(genre = Genre.Drama).cleared() shouldBe search
+        search.with(RankingService.MyAnimeList).isQueryTooShort shouldBe false
+        search.copy(service = RankingService.MyAnimeList, query = "te").isQueryTooShort shouldBe true
     }
 }

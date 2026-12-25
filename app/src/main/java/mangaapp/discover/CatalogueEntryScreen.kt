@@ -265,6 +265,8 @@ internal fun CatalogueEntry.completedWith(other: CatalogueEntry): CatalogueEntry
     synopsis = synopsis ?: other.synopsis,
     year = year ?: other.year,
     scores = other.scores,
+    type = type ?: other.type,
+    isAdult = isAdult || other.isAdult,
 )
 
 /** One score for each service, with the one the work was found in as that service gave it. */

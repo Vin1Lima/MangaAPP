@@ -3,20 +3,20 @@
 Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](https://github.com/mihonapp/mihon), o sucessor do Tachiyomi.
 
 <p>
-  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.6.0/MangaAPP-1.6.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
+  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.7.0/MangaAPP-1.7.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
 </p>
 
 Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. As outras versões ficam em [Releases](https://github.com/Vin1Lima/MangaAPP/releases).
 
 - Aba Mangás: catálogo com as capas, em ordem de popularidade ou de nota, com o ranking do MyAnimeList, do AniList, do Kitsu ou de todos juntos, e filtros de gênero, tipo e estado
 - Capítulos de todas as fontes numa lista só: ao abrir um, o app escolhe a melhor fonte e tenta outra se ela falhar, sem precisar salvar o mangá
-- Aba Yaoi, com o mesmo catálogo só de Boys Love (sem os +18): vem desligada e aparece ao ativar em Mais > Configurações > Aparência
+- Aba Yaoi, com o mesmo catálogo só de Boys Love e pesquisa própria: vem desligada e aparece ao ativar em Mais > Configurações > Aparência. Os +18 são uma opção à parte, também desligada
 - Pesquisa por mangá: cada obra aparece uma vez, com as fontes onde dá para ler, uma nota de 0 a 10 e a melhor em destaque
 - MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Mais > Fontes e extensões > Filtrar)
 - MANGA Plus em português: o catálogo aparece no app e os capítulos abrem no leitor oficial do site
 - NamiComi em português: quadrinhos publicados pelos próprios criadores, também lidos no site oficial
 - Biblioteca com categorias, histórico e contador de capítulos não lidos
-- Leitor nas duas direções e em rolagem vertical (webtoon)
+- Leitor nas duas direções e em rolagem contínua, que abre sozinha em manhwa, manhua e webtoon
 - Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
 - Backup e restauração
 - Atualização pelo próprio app

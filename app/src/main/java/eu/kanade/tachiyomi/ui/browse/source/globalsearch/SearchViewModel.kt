@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import mangaapp.search.getFilterList
 import mihon.domain.manga.model.toDomainManga
 import tachiyomi.core.common.preference.toggle
 import tachiyomi.domain.manga.interactor.GetManga
@@ -49,6 +50,9 @@ abstract class SearchViewModel(
     protected fun updateState(function: (State) -> State) {
         state.update(function)
     }
+
+    /** Whether sources are asked for 18+ works too. */
+    protected open val includesAdult: Boolean = false
 
     private var searchJob: Job? = null
 
@@ -172,7 +176,7 @@ abstract class SearchViewModel(
 
                     try {
                         val page = withContext(coroutineDispatcher) {
-                            source.getSearchManga(1, query, source.getFilterList())
+                            source.getSearchManga(1, query, source.getFilterList(includesAdult))
                         }
 
                         val titles = page.mangas

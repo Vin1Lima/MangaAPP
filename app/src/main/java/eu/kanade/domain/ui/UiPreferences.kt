@@ -45,6 +45,8 @@ class UiPreferences(
 
     val showYaoiTab: Preference<Boolean> = preferenceStore.getBoolean("pref_show_yaoi_tab", false)
 
+    val showAdultYaoi: Preference<Boolean> = preferenceStore.getBoolean("pref_show_adult_yaoi", false)
+
     companion object {
         fun dateFormat(format: String, locale: Locale): DateTimeFormatter = when (format) {
             "" -> DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(locale)

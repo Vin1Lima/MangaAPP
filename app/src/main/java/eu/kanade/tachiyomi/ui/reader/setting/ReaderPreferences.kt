@@ -72,6 +72,9 @@ class ReaderPreferences(
         ReaderOrientation.FREE.flagValue,
     )
 
+    /** Works made to be read by scrolling open like that, unless the reader chose a mode for them. */
+    val longStripForManhwa: Preference<Boolean> = preferenceStore.getBoolean("pref_long_strip_for_manhwa", true)
+
     val webtoonDoubleTapZoomEnabled: Preference<Boolean> = preferenceStore.getBoolean(
         "pref_enable_double_tap_zoom_webtoon",
         true,

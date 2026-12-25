@@ -117,7 +117,10 @@ internal class MangaDexParser(private val language: String) {
         }
         genre = buildList {
             attributes.publicationDemographic?.let { add(it.replaceFirstChar(Char::uppercase)) }
-            if (attributes.contentRating == "erotica") add(if (isPortuguese) "Erótico" else "Erotica")
+            when (attributes.contentRating) {
+                "erotica" -> add(if (isPortuguese) "Erótico" else "Erotica")
+                "pornographic" -> add("+18")
+            }
             attributes.tags.mapNotNullTo(this) { tag ->
                 tagNames[tag.id]?.invoke(isPortuguese) ?: tag.attributes.name.localized()["en"]
             }

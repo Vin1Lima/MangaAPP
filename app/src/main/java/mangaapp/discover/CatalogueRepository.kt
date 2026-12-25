@@ -22,10 +22,12 @@ class CatalogueRepository(network: NetworkHelper) {
         .build()
 
     /**
-     * MyAnimeList can't filter and AniList not by everything, so this asks for more until there are [MIN_ENTRIES] matches, but gives up after a few
-     * requests. What was found before a failure is kept, and the next page is the one that failed.
+     * MyAnimeList can't filter and AniList not by everything, so this asks for more until there are [MIN_ENTRIES]
+     * matches, but gives up after a few requests. What was found before a failure is kept, and the next page is the one
+     * that failed.
      */
     suspend fun page(filter: CatalogueFilter, page: Int): CataloguePage = withContext(Dispatchers.IO) {
+        if (filter.isQueryTooShort) return@withContext CataloguePage(emptyList(), nextPage = null)
         val entries = mutableListOf<CatalogueEntry>()
         var next: Int? = page
         var requests = 0
@@ -40,7 +42,7 @@ class CatalogueRepository(network: NetworkHelper) {
                 logcat(LogPriority.WARN, e)
                 break
             }
-            entries += found.entries
+            entries += found.entries.map { it.copy(allowsAdult = filter.includesAdult) }
             next = found.nextPage
             requests++
         }
@@ -50,10 +52,10 @@ class CatalogueRepository(network: NetworkHelper) {
     private suspend fun fetchPage(filter: CatalogueFilter, page: Int): CataloguePage {
         val body = fetch(CatalogueRequests.page(filter, page))
         return when (filter.service) {
-            RankingService.MangaBaka -> CatalogueParser.mangaBaka(body, page)
+            RankingService.MangaBaka -> CatalogueParser.mangaBaka(body, page, filter)
             RankingService.MyAnimeList -> CatalogueParser.myAnimeList(body, page, filter)
             RankingService.AniList -> CatalogueParser.aniList(body, page, filter)
-            RankingService.Kitsu -> CatalogueParser.kitsu(body, page)
+            RankingService.Kitsu -> CatalogueParser.kitsu(body, page, filter)
         }
     }
 

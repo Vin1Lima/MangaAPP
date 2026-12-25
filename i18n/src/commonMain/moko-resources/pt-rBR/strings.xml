@@ -1012,7 +1012,13 @@
     <string name="label_yaoi">Yaoi</string>
     <string name="pref_category_tabs">Abas</string>
     <string name="pref_show_yaoi_tab">Aba Yaoi</string>
-    <string name="pref_show_yaoi_tab_summary">Mostra uma aba só com yaoi (Boys Love), sem os +18</string>
+    <string name="pref_show_yaoi_tab_summary">Mostra uma aba só com yaoi (Boys Love)</string>
+    <string name="pref_show_adult_yaoi">Yaoi +18</string>
+    <string name="pref_show_adult_yaoi_summary">Só para maiores de idade. Com a opção desligada, eles só aparecem quando você pesquisa na aba Yaoi</string>
+    <string name="pref_long_strip_for_manhwa">Manhwa em rolagem</string>
+    <string name="pref_long_strip_for_manhwa_summary">Manhwa, manhua e webtoon abrem em rolagem contínua, a não ser que você escolha outro modo na obra</string>
+    <string name="discover_search_yaoi">Pesquisar yaoi</string>
+    <string name="discover_query_too_short">Digite pelo menos 3 letras para pesquisar no MyAnimeList</string>
     <string name="label_sources_and_extensions">Fontes e extensões</string>
     <string name="discover_search">Pesquisar mangá</string>
     <string name="discover_all_services">Todos</string>

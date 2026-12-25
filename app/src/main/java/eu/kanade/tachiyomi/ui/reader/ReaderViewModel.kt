@@ -77,6 +77,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
+import mangaapp.reader.isLongStrip
 import mangaapp.source.officialsite.isReadOnSite
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.core.common.preference.toggle
@@ -849,7 +850,12 @@ class ReaderViewModel(
         val default = readerPreferences.defaultReadingMode.get()
         val readingMode = ReadingMode.fromPreference(manga?.readingMode?.toInt())
         return when {
-            resolveDefault && readingMode == ReadingMode.DEFAULT -> default
+            resolveDefault && readingMode == ReadingMode.DEFAULT -> when {
+                readerPreferences.longStripForManhwa.get() &&
+                    isLongStrip(manga?.genre, state.value.source?.name) ->
+                    ReadingMode.WEBTOON.flagValue
+                else -> default
+            }
             else -> manga?.readingMode?.toInt() ?: default
         }
     }

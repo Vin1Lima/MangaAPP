@@ -15,7 +15,10 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
-/** What to ask each service for. Adult works are left out where the service allows it. */
+/**
+ * What to ask each service for. Adult works are left out where the service allows it, unless the filter has them. The
+ * ones with minors never come.
+ */
 internal object CatalogueRequests {
 
     fun page(filter: CatalogueFilter, page: Int): Request = when (filter.service) {
@@ -43,33 +46,38 @@ internal object CatalogueRequests {
             addQueryParameter("page", page.toString())
             addQueryParameter("limit", "30")
             // Popularity is a position there, so the first is the lowest
-            addQueryParameter(
-                "sort_by",
-                if (filter.order ==
-                    CatalogueOrder.TopRated
-                ) {
-                    "score_desc"
-                } else {
-                    "popularity_asc"
-                },
-            )
+            when {
+                // The closest names first
+                filter.query != null -> addQueryParameter("q", filter.query)
+                filter.order == CatalogueOrder.TopRated -> addQueryParameter("sort_by", "score_desc")
+                else -> addQueryParameter("sort_by", "popularity_asc")
+            }
             (filter.type?.let(::listOf) ?: WorkType.entries).forEach { addQueryParameter("type", it.id) }
             filter.genre?.let { addQueryParameter("genre", it.mangaBaka) }
             filter.status?.let {
                 addQueryParameter("status", if (it == WorkStatus.Ongoing) "releasing" else "completed")
             }
-            // "erotica" is not on the list because it also covers works like Berserk
-            addQueryParameter("not_content_rating", "pornographic")
-            if (filter.isYaoi) {
-                addQueryParameter("genre", "boys_love")
-                // There it does tell the explicit ones apart
-                addQueryParameter("not_content_rating", "erotica")
+            if (filter.isYaoi) addQueryParameter("genre", "boys_love")
+            listOf("lolicon", "shotacon").forEach { addQueryParameter("genre_not", it) }
+            if (!filter.includesAdult) {
+                addQueryParameter("not_content_rating", "pornographic")
+                // Outside of yaoi it also covers works like Berserk
+                if (filter.isYaoi) addQueryParameter("not_content_rating", "erotica")
+                listOf("hentai", "adult", "smut", "erotica").forEach { addQueryParameter("genre_not", it) }
             }
-            listOf("hentai", "lolicon", "shotacon", "adult", "smut", "erotica")
-                .forEach { addQueryParameter("genre_not", it) }
         }.build()
 
     fun myAnimeList(filter: CatalogueFilter, page: Int): HttpUrl {
+        if (filter.query != null) {
+            return "https://api.myanimelist.net/v2/manga".toHttpUrl().newBuilder()
+                .addQueryParameter("q", filter.query)
+                // Without it the ones it isn't sure about don't come either
+                .addQueryParameter("nsfw", "true")
+                .addQueryParameter("limit", MAL_SEARCH_PAGE.toString())
+                .addQueryParameter("offset", ((page - 1) * MAL_SEARCH_PAGE).toString())
+                .addQueryParameter("fields", MAL_FIELDS)
+                .build()
+        }
         // The app does the filtering, so it needs more to choose from
         val limit = when {
             // Few of the works there, and the most it accepts
@@ -84,10 +92,7 @@ internal object CatalogueRequests {
             )
             addQueryParameter("limit", limit.toString())
             addQueryParameter("offset", ((page - 1) * limit).toString())
-            addQueryParameter(
-                "fields",
-                "alternative_titles,main_picture,mean,genres,status,media_type,nsfw,synopsis,start_date",
-            )
+            addQueryParameter("fields", MAL_FIELDS)
         }.build()
     }
 
@@ -98,12 +103,19 @@ internal object CatalogueRequests {
             put("page", page)
             putJsonArray("sort") {
                 add(
-                    when (filter.order) {
-                        CatalogueOrder.Popular -> "POPULARITY_DESC"
-                        CatalogueOrder.TopRated -> "SCORE_DESC"
-                        CatalogueOrder.Trending -> "TRENDING_DESC"
+                    when {
+                        filter.query != null -> "SEARCH_MATCH"
+                        filter.order == CatalogueOrder.TopRated -> "SCORE_DESC"
+                        filter.order == CatalogueOrder.Trending -> "TRENDING_DESC"
+                        else -> "POPULARITY_DESC"
                     },
                 )
+            }
+            filter.query?.let { put("search", it) }
+            if (filter.includesAdult) {
+                putJsonArray("tagsNot") { MINORS_TAGS.forEach { add(it) } }
+            } else {
+                put("adult", false)
             }
             if (filter.isYaoi) {
                 put("tag", "Boys' Love")
@@ -124,11 +136,17 @@ internal object CatalogueRequests {
 
     fun kitsu(filter: CatalogueFilter, page: Int): HttpUrl =
         "https://kitsu.app/api/edge/manga".toHttpUrl().newBuilder().apply {
-            addQueryParameter("sort", if (filter.order == CatalogueOrder.TopRated) "ratingRank" else "popularityRank")
+            if (filter.query != null) {
+                addQueryParameter("filter[text]", filter.query)
+            } else {
+                val isTopRated = filter.order == CatalogueOrder.TopRated
+                addQueryParameter("sort", if (isTopRated) "ratingRank" else "popularityRank")
+            }
             addQueryParameter("page[limit]", KITSU_PAGE.toString())
             addQueryParameter("page[offset]", ((page - 1) * KITSU_PAGE).toString())
             addQueryParameter("filter[subtype]", filter.type?.id ?: WorkType.entries.joinToString(",") { it.id })
-            // Its "yaoi" is mostly explicit works, often rated as if they weren't
+            // Its "yaoi" is mostly explicit works, often rated as if they weren't. Not for the filter with 18+ works
+            // either, because there is no way to leave out the ones with minors.
             val categories = listOfNotNull("shounen-ai".takeIf { filter.isYaoi }, filter.genre?.kitsu)
             if (categories.isNotEmpty()) addQueryParameter("filter[categories]", categories.joinToString(","))
             filter.status?.let {
@@ -140,21 +158,30 @@ internal object CatalogueRequests {
             )
         }.build()
 
+    /** In AniList. */
+    val MINORS_TAGS = listOf("Shota", "Loli")
+
     private const val MANGABAKA = "https://api.mangabaka.org/v1"
 
     val HOSTS = listOf(MANGABAKA, "https://api.myanimelist.net", "https://graphql.anilist.co", "https://kitsu.app")
 
     /** The most it accepts. */
     private const val KITSU_PAGE = 20
+    private const val MAL_SEARCH_PAGE = 100
+
+    private const val MAL_FIELDS =
+        "alternative_titles,main_picture,mean,genres,status,media_type,nsfw,synopsis,start_date"
 
     private val JSON = "application/json".toMediaType()
 
     private val ANILIST_QUERY = """
         query (${'$'}page: Int, ${'$'}sort: [MediaSort], ${'$'}genre: String, ${'$'}tag: String,
-               ${'$'}country: CountryCode, ${'$'}status: MediaStatus, ${'$'}minimumTagRank: Int) {
+               ${'$'}country: CountryCode, ${'$'}status: MediaStatus, ${'$'}minimumTagRank: Int,
+               ${'$'}search: String, ${'$'}adult: Boolean, ${'$'}tagsNot: [String]) {
           Page(page: ${'$'}page, perPage: 50) {
             pageInfo { hasNextPage }
-            media(type: MANGA, isAdult: false, format_in: [MANGA, ONE_SHOT], sort: ${'$'}sort,
+            media(type: MANGA, isAdult: ${'$'}adult, format_in: [MANGA, ONE_SHOT], sort: ${'$'}sort,
+                  search: ${'$'}search, tag_not_in: ${'$'}tagsNot,
                   genre: ${'$'}genre, tag: ${'$'}tag, minimumTagRank: ${'$'}minimumTagRank,
                   countryOfOrigin: ${'$'}country, status: ${'$'}status) {
               id
@@ -165,6 +192,7 @@ internal object CatalogueRequests {
               description(asHtml: false)
               genres
               tags { name }
+              isAdult
               countryOfOrigin
               status
               startDate { year }

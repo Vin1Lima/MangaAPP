@@ -100,16 +100,25 @@ object SettingsAppearanceScreen : SearchableSettings {
     }
 
     @Composable
-    private fun getTabsGroup(uiPreferences: UiPreferences) = Preference.PreferenceGroup(
-        title = stringResource(MR.strings.pref_category_tabs),
-        preferenceItems = listOf(
-            Preference.PreferenceItem.SwitchPreference(
-                preference = uiPreferences.showYaoiTab,
-                title = stringResource(MR.strings.pref_show_yaoi_tab),
-                subtitle = stringResource(MR.strings.pref_show_yaoi_tab_summary),
+    private fun getTabsGroup(uiPreferences: UiPreferences): Preference.PreferenceGroup {
+        val showYaoiTab by uiPreferences.showYaoiTab.collectAsState()
+        return Preference.PreferenceGroup(
+            title = stringResource(MR.strings.pref_category_tabs),
+            preferenceItems = listOf(
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.showYaoiTab,
+                    title = stringResource(MR.strings.pref_show_yaoi_tab),
+                    subtitle = stringResource(MR.strings.pref_show_yaoi_tab_summary),
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.showAdultYaoi,
+                    title = stringResource(MR.strings.pref_show_adult_yaoi),
+                    subtitle = stringResource(MR.strings.pref_show_adult_yaoi_summary),
+                    visible = showYaoiTab,
+                ),
             ),
-        ),
-    )
+        )
+    }
 
     @Composable
     private fun getDisplayGroup(

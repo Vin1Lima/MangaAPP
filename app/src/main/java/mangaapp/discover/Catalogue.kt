@@ -48,9 +48,16 @@ enum class WorkType(val id: String, val country: String) {
     Manhua("manhua", "CN"),
 }
 
+/** Made to be read by scrolling, without pages. */
+val WorkType.isLongStrip: Boolean get() = this != WorkType.Manga
+
 enum class WorkStatus { Ongoing, Completed }
 
-/** @param isYaoi only works of romance between men. A part of the catalogue, and not one of the choices of the reader. */
+/**
+ * @param isYaoi only works of romance between men. A part of the catalogue, and not one of the choices of the reader.
+ * @param showsAdult whether the reader turned on the 18+ works in the settings. Only for [isYaoi].
+ * @param query what the reader is looking for. Null for the whole catalogue.
+ */
 @Immutable
 data class CatalogueFilter(
     val service: RankingService = RankingService.MangaBaka,
@@ -59,9 +66,17 @@ data class CatalogueFilter(
     val type: WorkType? = null,
     val status: WorkStatus? = null,
     val isYaoi: Boolean = false,
+    val showsAdult: Boolean = false,
+    val query: String? = null,
 ) {
     /** How many were chosen besides the service and the order. */
     val count: Int = listOfNotNull(genre, type, status).size
+
+    /** Someone who looks for an 18+ work by its name finds it, even with them turned off. */
+    val includesAdult: Boolean = isYaoi && (showsAdult || query != null)
+
+    /** MyAnimeList refuses names this short. */
+    val isQueryTooShort: Boolean = service == RankingService.MyAnimeList && query != null && query.length < 3
 
     /** Without what [count] counts. */
     fun cleared(): CatalogueFilter = copy(genre = null, type = null, status = null)
@@ -76,6 +91,8 @@ data class CatalogueFilter(
  * @param names the ones sources are the most likely to use, the best first.
  * @param score from 0 to 10, in [service].
  * @param scores the ones of other services, when they came along.
+ * @param isAdult whether the service says that it is an 18+ work.
+ * @param allowsAdult whether it came from a part of the catalogue with 18+ works, so sources can be asked for them.
  */
 @Immutable
 data class CatalogueEntry(
@@ -92,6 +109,8 @@ data class CatalogueEntry(
     val status: WorkStatus?,
     val year: Int?,
     val scores: List<ServiceScore> = emptyList(),
+    val isAdult: Boolean = false,
+    val allowsAdult: Boolean = false,
 ) : Serializable
 
 /** @param score from 0 to 10. */

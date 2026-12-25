@@ -84,4 +84,23 @@ class MangaDexRequestsTest {
         url.queryParameter("availableTranslatedLanguage[]") shouldBe null
         url.queryParameterValues("contentRating[]") shouldContainExactlyInAnyOrder listOf("safe", "suggestive")
     }
+
+    @Test
+    fun `an adult work is looked for in every rating, without minors`() {
+        val minors = listOf("ddefd648-5140-4e5f-ba18-4eca4071d19b", "2d1f5d56-a1e5-4d0d-a961-2193588b08ec")
+        val all = listOf("safe", "suggestive", "erotica", "pornographic")
+
+        requests.search(1, "ten count", mangaDexAdultFilters(portuguese = true)).run {
+            queryParameterValues("contentRating[]") shouldContainExactlyInAnyOrder all
+            queryParameterValues("excludedTags[]") shouldContainExactlyInAnyOrder minors
+        }
+        requests.titles("ten count", "relevance", includesAdult = true).run {
+            queryParameterValues("contentRating[]") shouldContainExactlyInAnyOrder all
+            queryParameterValues("excludedTags[]").containsAll(minors) shouldBe true
+        }
+        requests.titles("ten count", "relevance").queryParameterValues("contentRating[]") shouldContainExactlyInAnyOrder
+            listOf("safe", "suggestive")
+        mangaDexFilters(portuguese = true).filterIsInstance<RatingFilter>().single().state
+            .none { it.value == "pornographic" } shouldBe true
+    }
 }

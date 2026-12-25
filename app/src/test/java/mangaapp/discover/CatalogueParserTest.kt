@@ -171,4 +171,38 @@ class CatalogueParserTest {
         ids(CatalogueFilter(genre = Genre.Drama, isYaoi = true)) shouldBe listOf("1", "2")
         ids(CatalogueFilter(genre = Genre.Seinen)) shouldBe listOf("1", "2")
     }
+
+    private val adultYaoi = CatalogueFilter(isYaoi = true, showsAdult = true)
+
+    @Test
+    fun `MyAnimeList brings adult yaoi when asked, but never hentai`() {
+        fun node(title: String, genre: String) = """{"node":{"id":${title.hashCode()},"title":"$title",
+            "media_type":"manga","nsfw":"gray","genres":[{"id":1,"name":"Boys Love"},{"id":2,"name":"$genre"}]}}"""
+        val body = """{"data":[${node("Ten Count", "Erotica")},${node("Outro", "Hentai")}],"paging":{}}"""
+
+        CatalogueParser.myAnimeList(body, 1, adultYaoi).entries.map { it.title to it.isAdult } shouldBe
+            listOf("Ten Count" to true)
+    }
+
+    @Test
+    fun `yaoi with minors is left out even when the service lets it through`() {
+        fun series(id: Int, tags: String = "", synopsis: String = "") =
+            """{"id":$id,"title":"Obra $id","tags":[$tags],"description":"$synopsis","content_rating":"erotica"}"""
+        val list = listOf(
+            series(1, tags = "\"Office Romance\""),
+            series(2, tags = "\"Shota Uke\""),
+            series(3, tags = "\"Pedophilia\""),
+            series(4, synopsis = "A shotacon story"),
+            series(5, synopsis = "A boy in lolita fashion"),
+        )
+        val body = """{"data":[${list.joinToString()}],"pagination":{}}"""
+
+        CatalogueParser.mangaBaka(body, 1, adultYaoi).entries.map { it.id } shouldBe listOf("1", "5")
+
+        fun media(id: Int, tag: String) =
+            """{"id":$id,"title":{"romaji":"Obra $id"},"isAdult":true,"tags":[{"name":"Boys' Love"},{"name":"$tag"}]}"""
+        val aniList = """{"data":{"Page":{"pageInfo":{"hasNextPage":false},
+            "media":[${media(1, "Seinen")},${media(2, "Shota")}]}}}"""
+        CatalogueParser.aniList(aniList, 1, adultYaoi).entries.map { it.id } shouldBe listOf("1")
+    }
 }

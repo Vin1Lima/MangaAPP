@@ -29,12 +29,13 @@ internal class DemographicFilter : OptionFilter(
     ),
 )
 
-internal class RatingFilter(portuguese: Boolean) : OptionFilter(
+internal class RatingFilter(portuguese: Boolean, includesAdult: Boolean = false) : OptionFilter(
     "Classificação",
-    listOf(
+    listOfNotNull(
         Option("Livre", "safe", checked = true),
         Option("Sugestivo", "suggestive", checked = true),
-        Option(if (portuguese) "Erótico" else "Erotica", "erotica"),
+        Option(if (portuguese) "Erótico" else "Erotica", "erotica", checked = includesAdult),
+        Option("+18", "pornographic", checked = true).takeIf { includesAdult },
     ),
 )
 
@@ -52,6 +53,20 @@ internal class GenreFilter(portuguese: Boolean) : TagFilter("Gêneros", genres, 
 internal class ThemeFilter(portuguese: Boolean) : TagFilter("Temas", themes, portuguese)
 
 internal class FormatFilter(portuguese: Boolean) : TagFilter("Formato", formats, portuguese)
+
+/** What never comes along with 18+ works. */
+internal class MinorsFilter : TagFilter(
+    "Menores",
+    mapOf(
+        "ddefd648-5140-4e5f-ba18-4eca4071d19b" to TagName("Shota", "Shota"),
+        "2d1f5d56-a1e5-4d0d-a961-2193588b08ec" to TagName("Loli", "Loli"),
+    ),
+    portuguese = true,
+) {
+    init {
+        state.forEach { it.state = TriState.STATE_EXCLUDE }
+    }
+}
 
 internal class SortFilter : Filter.Sort(
     "Ordenar por",
@@ -86,6 +101,10 @@ internal fun mangaDexFilters(portuguese: Boolean) = FilterList(
     ThemeFilter(portuguese),
     FormatFilter(portuguese),
 )
+
+/** Every rating, for the search of a work that may be 18+. */
+internal fun mangaDexAdultFilters(portuguese: Boolean) =
+    FilterList(RatingFilter(portuguese, includesAdult = true), MinorsFilter())
 
 private val genres = mapOf(
     "391b0423-d847-456f-aff0-8b0cfc03066b" to TagName("Action", "Ação"),

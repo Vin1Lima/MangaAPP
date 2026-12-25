@@ -34,6 +34,7 @@ object ExtensionPack {
 
     val packages: Set<String> = listOf(
         "all.comicomoe",
+        "all.comicfury",
         "all.comikey",
         "all.d9comics",
         "all.dragonballmultiverse",
@@ -57,6 +58,7 @@ object ExtensionPack {
         "all.onisaga",
         "all.qtoonunoriginal",
         "all.swarm",
+        "all.webcomics",
         "all.xcomic",
         "en.mangadotnet",
         "en.tapastic",

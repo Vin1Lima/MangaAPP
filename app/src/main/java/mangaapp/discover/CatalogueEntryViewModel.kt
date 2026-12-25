@@ -9,10 +9,14 @@ import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
+import eu.kanade.domain.manga.interactor.SetMangaViewerFlags
+import eu.kanade.domain.manga.model.readingMode
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
+import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
+import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -65,11 +69,13 @@ class CatalogueEntryViewModel(
     private val repository: CatalogueRepository,
     private val chapterRepository: ChapterRepository,
     private val chapterOpener: ChapterOpener,
+    private val setMangaViewerFlags: SetMangaViewerFlags,
+    private val readerPreferences: ReaderPreferences,
+    private val getManga: GetManga,
     sourcePreferences: SourcePreferences,
     sourceManager: SourceManager,
     extensionManager: ExtensionManager,
     networkToLocalManga: NetworkToLocalManga,
-    getManga: GetManga,
     getLibraryManga: GetLibraryManga,
 ) : SearchViewModel(
     initialState = State(sourceFilter = SourceFilter.All),
@@ -100,6 +106,8 @@ class CatalogueEntryViewModel(
         data object ChapterUnavailable : Event
     }
 
+    override val includesAdult: Boolean get() = initial.allowsAdult
+
     val entry: StateFlow<CatalogueEntry>
         field = MutableStateFlow(initial)
 
@@ -110,6 +118,7 @@ class CatalogueEntryViewModel(
         favorites = getLibraryManga.subscribe()
             .map { library -> library.mapTo(HashSet()) { it.manga.id } }
             .distinctUntilChanged(),
+        includesAdult = { includesAdult },
         catalogue = { getEnabledSources().firstNotNullOfOrNull { it as? TitleCatalogue } },
     )
 
@@ -206,9 +215,17 @@ class CatalogueEntryViewModel(
                 versions = chapter.versions.sortedByDescending { it.id in started },
                 chaptersOf = { chaptersBySource[it.manga.id].orEmpty() },
             )
+            if (ready != null) readByScrolling(ready.mangaId)
             openingChapter.value = null
             events.send(ready?.let { Event.OpenReader(it.mangaId, it.id) } ?: Event.ChapterUnavailable)
         }
+    }
+
+    /** Sources seldom say that a work is a manhwa, but the catalogue knows it. The mode the reader chose stays. */
+    private suspend fun readByScrolling(mangaId: Long) {
+        if (entry.value.type?.isLongStrip != true || !readerPreferences.longStripForManhwa.get()) return
+        if (getManga.await(mangaId)?.readingMode != ReadingMode.DEFAULT.flagValue.toLong()) return
+        setMangaViewerFlags.awaitSetReadingMode(mangaId, ReadingMode.WEBTOON.flagValue.toLong())
     }
 
     /** The numbers tell nothing when the ones of the source aren't used. */

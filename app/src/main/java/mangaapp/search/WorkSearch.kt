@@ -56,6 +56,7 @@ class WorkSearch(
     private val search: StateFlow<SearchViewModel.State>,
     private val networkToLocalManga: NetworkToLocalManga,
     favorites: Flow<Set<Long>>,
+    private val includesAdult: () -> Boolean = { false },
     private val catalogue: suspend () -> TitleCatalogue?,
 ) {
 
@@ -161,8 +162,8 @@ class WorkSearch(
                 extras.value = Extras(query)
                 val catalogue = catalogue() ?: return@collectLatest
                 val known = (
-                    calls.attempt { catalogue.findWorks(query) }
-                        ?: calls.attempt { catalogue.findWorks(query) }
+                    calls.attempt { catalogue.findWorks(query, includesAdult()) }
+                        ?: calls.attempt { catalogue.findWorks(query, includesAdult()) }
                     ).orEmpty()
                 extras.update { if (it.query == query) it.copy(known = known) else it }
             }
@@ -300,7 +301,7 @@ class WorkSearch(
 
     private suspend fun Source.findByOtherNames(work: Work): List<Manga> {
         work.searchNames.take(MAX_OTHER_NAMES).forEach { name ->
-            val found = getSearchManga(1, name, getFilterList()).mangas
+            val found = getSearchManga(1, name, getFilterList(includesAdult())).mangas
                 .filter { normalizeTitle(it.title) in work.names }
                 .distinctBy { it.url }
                 .map { it.toDomainManga(id) }

@@ -104,4 +104,16 @@ class DiscoverViewModelTest {
         viewModel.state.value.error shouldBe null
         viewModel.state.value.entries.size shouldBe 30
     }
+
+    @Test
+    fun `typing makes a single request, with the whole name`() = runTest(dispatcher) {
+        val yaoi = CatalogueFilter(isYaoi = true)
+        val viewModel = DiscoverViewModel(yaoi, repository)
+        advanceUntilIdle()
+        asked.clear()
+        listOf("t", "te", "ten").forEach { viewModel.setFilter(yaoi.copy(query = it)) }
+        advanceUntilIdle()
+
+        asked shouldContainExactly listOf(yaoi.copy(query = "ten") to 1)
+    }
 }

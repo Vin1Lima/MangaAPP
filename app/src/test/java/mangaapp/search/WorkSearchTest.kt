@@ -95,7 +95,7 @@ class WorkSearchTest {
     private val catalogueCalls = AtomicInteger()
     private val catalogue = object : TitleCatalogue {
         // Fails the first time, like a phone that has just woken up
-        override suspend fun findWorks(query: String) =
+        override suspend fun findWorks(query: String, includesAdult: Boolean) =
             if (catalogueCalls.incrementAndGet() == 1) throw IOException() else listOf(known)
     }
     private val workSearch = WorkSearch(scope, search, networkToLocalManga, favorites) { catalogue }

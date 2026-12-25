@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import eu.kanade.tachiyomi.source.online.HttpSource
+import mangaapp.search.AdultSearch
 import mangaapp.search.KnownWork
 import mangaapp.search.TitleCatalogue
 import okhttp3.CacheControl
@@ -36,7 +37,7 @@ internal class MangaDex(
     override val lang: String,
     private val apiLanguage: String,
     private val http: MangaDexHttp,
-) : HttpSource(), TitleCatalogue {
+) : HttpSource(), TitleCatalogue, AdultSearch {
 
     override val name = "MangaDex"
     override val baseUrl = "https://mangadex.org"
@@ -50,16 +51,18 @@ internal class MangaDex(
 
     override fun getFilterList(): FilterList = mangaDexFilters(portuguese = apiLanguage.startsWith("pt"))
 
+    override fun getAdultFilterList(): FilterList = mangaDexAdultFilters(portuguese = apiLanguage.startsWith("pt"))
+
     override suspend fun getPopularManga(page: Int): MangasPage = parser.mangaList(fetch(requests.popular(page)))
 
     override suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage =
         parser.mangaList(fetch(requests.search(page, query, filters)))
 
-    override suspend fun findWorks(query: String): List<KnownWork> {
-        val popular = parser.knownWorks(fetch(requests.titles(query, order = "followedCount")))
+    override suspend fun findWorks(query: String, includesAdult: Boolean): List<KnownWork> {
+        val popular = parser.knownWorks(fetch(requests.titles(query, order = "followedCount", includesAdult)))
         if (!popular.hasNextPage) return popular.works
         // The name is so common that the work searched may not be among the popular ones
-        val relevant = parser.knownWorks(fetch(requests.titles(query, order = "relevance")))
+        val relevant = parser.knownWorks(fetch(requests.titles(query, order = "relevance", includesAdult)))
         return (popular.works + relevant.works).distinctBy { it.id }
     }
 
