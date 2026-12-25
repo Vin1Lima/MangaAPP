@@ -221,7 +221,8 @@ class WorkSearchTest {
         workSearch.open(works.single { it.sourceCount == 1 })
 
         try {
-            awaitState { it.opened?.checked == 1 }.opened!!.options.single().score shouldBe 100 - 10
+            val check = awaitState { it.opened?.checked == 1 }.opened!!.options.single().check
+            (check as SourceCheck.Done).chapterCount shouldBe 3
         } finally {
             release.countDown()
         }
