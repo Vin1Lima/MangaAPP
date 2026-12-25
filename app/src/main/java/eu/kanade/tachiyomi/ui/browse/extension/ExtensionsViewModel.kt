@@ -20,22 +20,18 @@ import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mangaapp.extension.ExtensionInstalls
 import mangaapp.extension.ExtensionPackInstaller
 import tachiyomi.i18n.MR
 import kotlin.time.Duration
@@ -51,13 +47,12 @@ class ExtensionsViewModel(
     private val getExtensions: GetExtensionsByType,
     private val context: Context,
     private val extensionPackInstaller: ExtensionPackInstaller,
+    private val extensionInstalls: ExtensionInstalls,
 ) : ViewModel() {
 
     val extensionPackState = extensionPackInstaller.state
 
-    private val currentDownloads = MutableStateFlow<Map<String, InstallStep>>(hashMapOf())
-
-    // Public so BrowseTab's search bar can observe it without subscribing to the whole state.
+    // Public so BrowseScreen's search bar can observe it without subscribing to the whole state.
     val searchQuery: StateFlow<String?>
         field = MutableStateFlow(null)
 
@@ -77,7 +72,7 @@ class ExtensionsViewModel(
             // No query is the common case on every open, so don't delay it
             .debounce { if (it.isNullOrEmpty()) Duration.ZERO else 0.25.seconds }
             .map { searchQueryPredicate(it ?: "") },
-        currentDownloads,
+        extensionInstalls.steps,
         getExtensions.subscribe(),
     ) { predicate, downloads, (_updates, _loaded, _available, _notLoaded) ->
         buildMap {
@@ -170,50 +165,22 @@ class ExtensionsViewModel(
     }
 
     fun updateAllExtensions() {
-        viewModelScope.launch(Dispatchers.IO) {
-            state.value.items.values.flatten()
-                .map { it.extension }
-                .filterIsInstance<Extension.Installed>()
-                .filter { it.hasUpdate }
-                .forEach(::updateExtension)
-        }
+        state.value.items.values.flatten()
+            .map { it.extension }
+            .filterIsInstance<Extension.Installed>()
+            .filter { it.hasUpdate }
+            .forEach(::updateExtension)
     }
 
-    fun installExtension(extension: Extension.Available) {
-        viewModelScope.launch(Dispatchers.IO) {
-            extensionManager.installExtension(extension).collectToInstallUpdate(extension)
-        }
-    }
+    fun installExtension(extension: Extension.Available) = extensionInstalls.install(extension)
 
     fun installExtensionPack(includeMixed: Boolean) = extensionPackInstaller.install(includeMixed)
 
     fun resetExtensionPack() = extensionPackInstaller.reset()
 
-    fun updateExtension(extension: Extension.Installed) {
-        viewModelScope.launch(Dispatchers.IO) {
-            extensionManager.updateExtension(extension).collectToInstallUpdate(extension)
-        }
-    }
+    fun updateExtension(extension: Extension.Installed) = extensionInstalls.update(extension)
 
-    fun cancelInstallUpdateExtension(extension: Extension) {
-        extensionManager.cancelInstallUpdateExtension(extension)
-        removeDownloadState(extension)
-    }
-
-    private fun addDownloadState(extension: Extension, installStep: InstallStep) {
-        currentDownloads.update { it + Pair(extension.pkgName, installStep) }
-    }
-
-    private fun removeDownloadState(extension: Extension) {
-        currentDownloads.update { it - extension.pkgName }
-    }
-
-    private suspend fun Flow<InstallStep>.collectToInstallUpdate(extension: Extension) =
-        this
-            .onEach { installStep -> addDownloadState(extension, installStep) }
-            .takeWhile { installStep -> installStep != InstallStep.Installed }
-            .onCompletion { removeDownloadState(extension) }
-            .collect()
+    fun cancelInstallUpdateExtension(extension: Extension) = extensionInstalls.cancel(extension)
 
     fun uninstallExtension(extension: Extension.Installed) {
         extensionManager.uninstallExtension(extension)

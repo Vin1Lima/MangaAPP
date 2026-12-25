@@ -28,6 +28,9 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.isLocal
 
+/** Sources asked at the same time by a search. */
+internal const val MAX_PARALLEL_SOURCES = 5
+
 abstract class SearchViewModel(
     initialState: State = State(),
     sourcePreferences: SourcePreferences,
@@ -47,7 +50,6 @@ abstract class SearchViewModel(
         state.update(function)
     }
 
-    private val coroutineDispatcher = Dispatchers.IO.limitedParallelism(5)
     private var searchJob: Job? = null
 
     private val enabledLanguages = sourcePreferences.enabledLanguages.get()
@@ -143,6 +145,8 @@ abstract class SearchViewModel(
             it.copy(submittedQuery = query, items = if (sameQuery) it.items else emptyMap(), hasSources = false)
         }
 
+        // One for each search: sources that don't stop when cancelled would hold the places of the next one
+        val coroutineDispatcher = Dispatchers.IO.limitedParallelism(MAX_PARALLEL_SOURCES)
         searchJob = viewModelScope.launch(Dispatchers.IO) {
             val sources = getSelectedSources()
 

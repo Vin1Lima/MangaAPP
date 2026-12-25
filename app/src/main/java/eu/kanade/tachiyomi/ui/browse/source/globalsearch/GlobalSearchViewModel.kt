@@ -24,6 +24,7 @@ import tachiyomi.domain.source.service.SourceManager
 class GlobalSearchViewModel(
     @Assisted initialQuery: String,
     @Assisted initialExtensionFilter: String?,
+    @Assisted workNames: List<String>,
     sourcePreferences: SourcePreferences,
     sourceManager: SourceManager,
     extensionManager: ExtensionManager,
@@ -45,7 +46,11 @@ class GlobalSearchViewModel(
     @ManualViewModelAssistedFactoryKey
     @ContributesIntoMap(AppScope::class)
     interface Factory : ManualViewModelAssistedFactory {
-        fun create(initialQuery: String, initialExtensionFilter: String?): GlobalSearchViewModel
+        fun create(
+            initialQuery: String,
+            initialExtensionFilter: String?,
+            workNames: List<String>,
+        ): GlobalSearchViewModel
     }
 
     /** Null when the search is limited to an extension, which is about that source and not about finding a manga. */
@@ -68,6 +73,10 @@ class GlobalSearchViewModel(
     init {
         extensionFilter = initialExtensionFilter
         if (initialQuery.isNotBlank() || !initialExtensionFilter.isNullOrBlank()) {
+            search()
+        }
+        workSearch?.find(workNames) { name ->
+            updateSearchQuery(name)
             search()
         }
     }

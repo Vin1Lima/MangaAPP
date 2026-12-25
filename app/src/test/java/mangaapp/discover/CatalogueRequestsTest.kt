@@ -1,0 +1,76 @@
+package mangaapp.discover
+
+import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.shouldBe
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.jupiter.api.Test
+
+class CatalogueRequestsTest {
+
+    private val filtered = CatalogueFilter(
+        order = CatalogueOrder.TopRated,
+        genre = Genre.SciFi,
+        type = WorkType.Manhwa,
+        status = WorkStatus.Completed,
+    )
+
+    @Test
+    fun `MangaBaka never brings adult works or novels`() {
+        val url = CatalogueRequests.mangaBaka(CatalogueFilter(), page = 2)
+
+        url.queryParameter("sort_by") shouldBe "popularity_asc"
+        url.queryParameter("page") shouldBe "2"
+        url.queryParameterValues("type") shouldContainExactly listOf("manga", "manhwa", "manhua")
+        url.queryParameterValues("genre_not") shouldContain "hentai"
+        url.queryParameter("not_content_rating") shouldBe "pornographic"
+    }
+
+    @Test
+    fun `each service gets the filters in its own words`() {
+        CatalogueRequests.mangaBaka(filtered, 1).run {
+            queryParameter("sort_by") shouldBe "score_desc"
+            queryParameter("genre") shouldBe "sci-fi"
+            queryParameterValues("type") shouldContainExactly listOf("manhwa")
+            queryParameter("status") shouldBe "completed"
+        }
+        CatalogueRequests.kitsu(filtered, 3).run {
+            queryParameter("sort") shouldBe "ratingRank"
+            queryParameter("filter[categories]") shouldBe "science-fiction"
+            queryParameter("page[offset]") shouldBe "40"
+        }
+        CatalogueRequests.myAnimeList(filtered, 2).run {
+            queryParameter("ranking_type") shouldBe "manhwa"
+            queryParameter("offset") shouldBe "300"
+        }
+    }
+
+    @Test
+    fun `AniList only gets the filters that were chosen`() {
+        fun variables(filter: CatalogueFilter) =
+            Json.parseToJsonElement(CatalogueRequests.aniList(filter, 1)).jsonObject["variables"]!!.jsonObject
+
+        variables(CatalogueFilter()).keys shouldBe setOf("page", "sort")
+        variables(filtered).run {
+            this["genre"]!!.jsonPrimitive.content shouldBe "Sci-Fi"
+            this["country"]!!.jsonPrimitive.content shouldBe "KR"
+            this["sort"]!!.jsonArray.single().jsonPrimitive.content shouldBe "SCORE_DESC"
+        }
+        // The demographics aren't genres there
+        variables(CatalogueFilter(genre = Genre.Seinen)).run {
+            this["tag"]!!.jsonPrimitive.content shouldBe "Seinen"
+            containsKey("genre") shouldBe false
+        }
+    }
+
+    @Test
+    fun `changing to a service without the order goes back to popular`() {
+        val trending = CatalogueFilter(RankingService.AniList, CatalogueOrder.Trending, Genre.Action)
+
+        trending.with(RankingService.Kitsu) shouldBe
+            CatalogueFilter(RankingService.Kitsu, CatalogueOrder.Popular, Genre.Action)
+    }
+}

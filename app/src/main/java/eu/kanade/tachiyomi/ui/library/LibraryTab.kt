@@ -168,9 +168,9 @@ data object LibraryTab : Tab {
                         modifier = Modifier.padding(contentPadding),
                         actions = listOf(
                             EmptyScreenAction(
-                                stringRes = MR.strings.browse,
+                                stringRes = MR.strings.label_discover,
                                 icon = MaterialSymbols.Rounded.Public,
-                                onClick = { scope.launch { HomeScreen.openTab(HomeScreen.Tab.Browse()) } },
+                                onClick = { scope.launch { HomeScreen.openTab(HomeScreen.Tab.Discover) } },
                             ),
                         ),
                     )

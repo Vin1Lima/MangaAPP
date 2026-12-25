@@ -108,7 +108,7 @@ class WorkSearchTest {
     )
 
     private fun submit(query: String, vararg results: Pair<Source, SearchItemResult>) = search.update {
-        it.copy(searchQuery = query, submittedQuery = query, items = mapOf(*results))
+        it.copy(searchQuery = query, submittedQuery = query, hasSources = true, items = mapOf(*results))
     }
 
     private suspend fun awaitState(condition: (WorkSearch.State) -> Boolean) =
@@ -232,5 +232,71 @@ class WorkSearchTest {
     fun `follows the library`() = run {
         favorites.value = setOf(7)
         awaitState { it.favorites == setOf(7L) }
+    }
+
+    @Test
+    fun `finds a work by the next name when nobody has it by the first`() = run {
+        val source = FakeSource("A") { 3 }
+        val searched = mutableListOf<String>()
+        workSearch.find(listOf("Nome raro", "Outra obra")) { name ->
+            searched += name
+            if (name ==
+                "Nome raro"
+            ) {
+                submit(name, found(source, "Nada a ver"))
+            } else {
+                submit(name, found(source, "OUTRA OBRA"))
+            }
+        }
+
+        awaitState { it.opened?.checked == 1 }.opened!!.work.title shouldBe "OUTRA OBRA"
+        searched shouldBe listOf("Nome raro", "Outra obra")
+        withTimeout(10_000) { workSearch.isFinding.first { !it } }
+
+        // There is a list to go back to only when the reader chose the work in it
+        workSearch.isOpenedByFind shouldBe true
+        workSearch.open(workSearch.state.value.works.first())
+        workSearch.isOpenedByFind shouldBe false
+    }
+
+    @Test
+    fun `opens a work without waiting for all the sources`() = run {
+        workSearch.find(listOf("Outra obra")) {
+            submit(
+                it,
+                found(
+                    FakeSource("A") {
+                        3
+                    },
+                    "Outra obra",
+                ),
+                FakeSource("Lenta") { 0 } to SearchItemResult.Loading,
+            )
+        }
+
+        awaitState { it.opened != null }.opened!!.work.title shouldBe "Outra obra"
+    }
+
+    @Test
+    fun `stops finding when something else is searched`() = run {
+        val slow = FakeSource("Lenta") { 0 }
+        workSearch.find(listOf("Obra", "Obra 2")) { submit(it, slow to SearchItemResult.Loading) }
+        delay(200)
+        submit("naruto", found(slow, "Naruto"))
+
+        withTimeout(10_000) { workSearch.isFinding.first { !it } }
+        search.value.submittedQuery shouldBe "naruto"
+        awaitState { it.works.size == 1 }.opened shouldBe null
+    }
+
+    @Test
+    fun `a source that never answers doesn't hold the next name`() = run {
+        val source = FakeSource("A") { 3 }
+        val stuck = FakeSource("Parada") { 0 } to SearchItemResult.Loading
+        workSearch.find(listOf("Nome raro", "Outra obra")) { name ->
+            submit(name, stuck, if (name == "Nome raro") found(source, "Nada a ver") else found(source, "Outra obra"))
+        }
+
+        withTimeout(20_000) { workSearch.state.first { it.opened != null } }.opened!!.work.title shouldBe "Outra obra"
     }
 }

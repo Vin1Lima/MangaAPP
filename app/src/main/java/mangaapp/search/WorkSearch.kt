@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import eu.kanade.domain.chapter.model.copyFromSChapter
 import eu.kanade.domain.manga.model.toSManga
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.ui.browse.source.globalsearch.MAX_PARALLEL_SOURCES
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import kotlinx.coroutines.CancellationException
@@ -14,6 +15,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,11 +25,13 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -110,6 +114,15 @@ class WorkSearch(
     private val otherNames = MutableStateFlow(OtherNames())
     private var otherNamesJob: Job? = null
 
+    /** Whether [find] is still looking. */
+    val isFinding: StateFlow<Boolean>
+        field = MutableStateFlow(false)
+
+    /** Whether [find] opened the current work, so there is no list to go back to. */
+    @Volatile
+    var isOpenedByFind = false
+        private set
+
     private val works: StateFlow<List<Work>> = combine(
         search.map { it.submittedQuery to it.items }.distinctUntilChanged(),
         extras,
@@ -181,12 +194,74 @@ class WorkSearch(
     }
 
     fun open(work: Work) {
+        isOpenedByFind = false
         openedId.value = work.options.first().manga.id
+    }
+
+    /**
+     * Opens the work with one of these names as soon as a source has it. The next name is only searched when nobody has
+     * the work by the previous one.
+     *
+     * @param submit starts a search.
+     */
+    fun find(names: List<String>, submit: (String) -> Unit) {
+        if (names.isEmpty()) return
+        isFinding.value = true
+        scope.launch {
+            try {
+                val wanted = names.mapTo(HashSet(), ::normalizeTitle)
+                for (name in names.distinctBy(::normalizeTitle).take(MAX_FIND_NAMES)) {
+                    submit(name)
+                    val isAnswered = awaitAnswers(name, wanted)
+                    // The reader is searching for something else
+                    if (search.value.submittedQuery != name) break
+                    // The last results or the names of the catalogue may still be on the way
+                    val work = works.value.match(wanted)
+                        ?: withTimeoutOrNull(2.seconds) { works.first { it.match(wanted) != null }.match(wanted) }
+                    if (work != null) {
+                        open(work)
+                        isOpenedByFind = true
+                        // Not to show the list in between
+                        withTimeoutOrNull(5.seconds) { state.first { it.opened != null } }
+                        break
+                    }
+                    // Many sources are still in line, and another name would send them all back to the start
+                    if (!isAnswered) break
+                }
+            } finally {
+                isFinding.value = false
+            }
+        }
+    }
+
+    private fun List<Work>.match(names: Set<String>) = find { work -> work.names.any { it in names } }
+
+    /**
+     * Waits until a source has the work, or there is nothing else to expect from the search.
+     *
+     * @return false when it takes too long.
+     */
+    private suspend fun awaitAnswers(query: String, wanted: Set<String>): Boolean {
+        // The few sources left are likely to be down when the others have long answered
+        val isStuck = search.map { it.progress to it.total }.distinctUntilChanged().transformLatest { (done, total) ->
+            emit(false)
+            if (done > 0 && total - done <= MAX_PARALLEL_SOURCES) {
+                delay(STUCK_AFTER)
+                emit(true)
+            }
+        }
+        return withTimeoutOrNull(FIND_TIMEOUT) {
+            combine(works, search, extras, isStuck) { works, search, extras, isStuck ->
+                search.submittedQuery != query ||
+                    (extras.query == query && (works.match(wanted) != null || !search.isSearching || isStuck))
+            }.first { it }
+        } != null
     }
 
     fun close() {
         otherNamesJob?.cancel()
         otherNames.value = OtherNames()
+        isOpenedByFind = false
         openedId.value = null
     }
 
@@ -302,6 +377,9 @@ class WorkSearch(
     private companion object {
         const val MAX_REQUESTS = 6
         const val MAX_OTHER_NAMES = 2
+        const val MAX_FIND_NAMES = 3
         val TIMEOUT = 25.seconds
+        val FIND_TIMEOUT = 30.seconds
+        val STUCK_AFTER = 8.seconds
     }
 }

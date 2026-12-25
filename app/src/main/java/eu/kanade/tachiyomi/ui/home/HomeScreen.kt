@@ -33,7 +33,6 @@ import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.isTabletUi
-import eu.kanade.tachiyomi.ui.browse.BrowseTab
 import eu.kanade.tachiyomi.ui.download.DownloadQueueScreen
 import eu.kanade.tachiyomi.ui.history.HistoryTab
 import eu.kanade.tachiyomi.ui.library.LibraryTab
@@ -45,6 +44,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import mangaapp.discover.DiscoverTab
 import mihon.app.di.appGraph
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
@@ -67,7 +67,7 @@ object HomeScreen : Screen() {
         LibraryTab,
         UpdatesTab,
         HistoryTab,
-        BrowseTab,
+        DiscoverTab,
         MoreTab,
     )
 
@@ -144,12 +144,7 @@ object HomeScreen : Screen() {
                             is Tab.Library -> LibraryTab
                             Tab.Updates -> UpdatesTab
                             Tab.History -> HistoryTab
-                            is Tab.Browse -> {
-                                if (it.toExtensions) {
-                                    BrowseTab.showExtension()
-                                }
-                                BrowseTab
-                            }
+                            Tab.Discover -> DiscoverTab
                             is Tab.More -> MoreTab
                         }
 
@@ -218,7 +213,8 @@ object HomeScreen : Screen() {
                         .collectLatest { value = it }
                 }
 
-                is BrowseTab -> {
+                // The extensions are in there
+                is MoreTab -> {
                     graph.sourcePreferences.extensionUpdatesCount.changes()
                         .collectLatest { value = it }
                 }
@@ -236,7 +232,7 @@ object HomeScreen : Screen() {
                         count,
                     )
 
-                    is BrowseTab -> pluralStringResource(
+                    is MoreTab -> pluralStringResource(
                         MR.plurals.update_check_notification_ext_updates,
                         count = count,
                         count,
@@ -270,7 +266,7 @@ object HomeScreen : Screen() {
         data class Library(val mangaIdToOpen: Long? = null) : Tab
         data object Updates : Tab
         data object History : Tab
-        data class Browse(val toExtensions: Boolean = false) : Tab
+        data object Discover : Tab
         data class More(val toDownloads: Boolean) : Tab
     }
 }
