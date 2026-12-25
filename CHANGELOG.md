@@ -2,7 +2,7 @@
 
 O texto de cada versão aparece na release do GitHub e na tela de atualização do app. O histórico do Mihon até a v0.21.3 está em `CHANGELOG-Mihon.md`.
 
-## 1.7.0
+## 1.7.1
 - Opção "Yaoi +18", logo abaixo de "Aba Yaoi" em Mais > Configurações > Aparência. Vem desligada e é só para maiores de idade
 - A aba Yaoi tem a própria pesquisa, que encontra também os +18 mesmo com a opção desligada
 - Os yaoi +18 que estão no MangaDex agora podem ser lidos pelo catálogo. Obras com menores de idade nunca aparecem

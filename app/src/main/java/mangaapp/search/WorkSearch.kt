@@ -112,10 +112,10 @@ class WorkSearch(
         .conflate()
         .map { (results, extras) ->
             val (query, items) = results
-            if (query == null) return@map emptyList()
+            // Not before the work of the previous search is closed, or it would close the one opened from this search
+            if (query == null || extras.query != query) return@map emptyList()
             val found = items.mapValues { (_, result) -> (result as? SearchItemResult.Success)?.result.orEmpty() }
-            val current = extras.takeIf { it.query == query } ?: Extras(query)
-            grouper.group(query, found.mergedWith(current.results.filterKeys { it in items }), current.known)
+            grouper.group(query, found.mergedWith(extras.results.filterKeys { it in items }), extras.known)
         }
         .flowOn(Dispatchers.Default)
         .stateIn(scope, SharingStarted.Eagerly, emptyList())

@@ -14,8 +14,8 @@ import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,8 +29,12 @@ import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.manga.model.Manga
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.coroutines.CoroutineContext
+import kotlin.random.Random
 
 class WorkSearchTest {
 
@@ -77,7 +81,16 @@ class WorkSearchTest {
         }
     }
 
-    private val scope = CoroutineScope(Dispatchers.Default)
+    /** Holds each task back a little, like a busy phone, so that nothing relies on the order they happen to run. */
+    private object Busy : CoroutineDispatcher() {
+        private val threads = Executors.newScheduledThreadPool(4) { Thread(it).apply { isDaemon = true } }
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            threads.schedule(block, Random.nextLong(5_000), TimeUnit.MICROSECONDS)
+        }
+    }
+
+    private val scope = CoroutineScope(Busy)
     private val ids = AtomicLong()
     private val networkToLocalManga = mockk<NetworkToLocalManga> {
         coEvery { this@mockk.invoke(any<List<Manga>>()) } answers {
@@ -176,15 +189,26 @@ class WorkSearchTest {
     @Test
     fun `leaving stops the checks and coming back starts the unfinished ones again`() = run {
         val answer = CompletableDeferred<Int>()
-        val slow = FakeSource("Lenta") { answer.await() }
+        val started = CompletableDeferred<Unit>()
+        val stopped = CompletableDeferred<Unit>()
+        val slow = FakeSource("Lenta") {
+            started.complete(Unit)
+            try {
+                answer.await()
+            } finally {
+                stopped.complete(Unit)
+            }
+        }
         val fast = FakeSource("Rápida") { 3 }
         submit("attack on titan", found(slow, "Attack on Titan"), found(fast, "Attack on Titan"))
         val work = awaitState { it.works.singleOrNull()?.sourceCount == 2 }.works.single()
         workSearch.open(work)
         awaitState { it.opened?.checked == 1 }
+        withTimeout(10_000) { started.await() }
 
         workSearch.close()
         awaitState { it.opened == null }
+        withTimeout(10_000) { stopped.await() }
         answer.complete(4)
         workSearch.open(work)
 
