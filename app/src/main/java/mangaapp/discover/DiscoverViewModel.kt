@@ -4,10 +4,12 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesIntoMap
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.binding
-import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -21,14 +23,22 @@ import tachiyomi.core.common.util.system.logcat
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
-@Inject
-@ViewModelKey
-@ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
-class DiscoverViewModel(private val repository: CatalogueRepository) : ViewModel() {
+@AssistedInject
+class DiscoverViewModel(
+    @Assisted initialFilter: CatalogueFilter,
+    private val repository: CatalogueRepository,
+) : ViewModel() {
+
+    @AssistedFactory
+    @ManualViewModelAssistedFactoryKey
+    @ContributesIntoMap(AppScope::class)
+    interface Factory : ManualViewModelAssistedFactory {
+        fun create(initialFilter: CatalogueFilter): DiscoverViewModel
+    }
 
     @Immutable
     data class State(
-        val filter: CatalogueFilter = CatalogueFilter(),
+        val filter: CatalogueFilter,
         val entries: List<CatalogueEntry> = emptyList(),
         val nextPage: Int? = 1,
         val isLoading: Boolean = false,
@@ -38,7 +48,7 @@ class DiscoverViewModel(private val repository: CatalogueRepository) : ViewModel
     )
 
     val state: StateFlow<State>
-        field = MutableStateFlow(State())
+        field = MutableStateFlow(State(initialFilter))
 
     private var job: Job? = null
 

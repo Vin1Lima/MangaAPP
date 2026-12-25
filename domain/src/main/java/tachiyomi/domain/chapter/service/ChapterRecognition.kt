@@ -47,12 +47,12 @@ object ChapterRecognition {
      * A volume or season, the short forms only right before the number since "s" also ends words.
      * Example: Mokushiroku Alice Vol.1 Ch. 4: Misrepresentation -R> 1, The Gamer S3 - Chapter 20 -R> 3
      */
-    private val volume = Regex("""\b(?:(?:vol(?:ume)?|season)[^a-z0-9]? *|[vs]\.?)([0-9]+(?:\.[0-9]+)?)\b""")
+    private val volume = Regex("""\b(?:(?:vol(?:ume)?|season|temporada)[^a-z0-9]? *|[vs]\.?)([0-9]+(?:\.[0-9]+)?)\b""")
 
     /**
      * Example: Chapter 1.5 Part II -R> b
      */
-    private val part = Regex("""\bpart\.? *([0-9]+|i{1,3}|iv|vi{0,3}|ix|x)\b""")
+    private val part = Regex("""\bparte?\.? *([0-9]+|i{1,3}|iv|vi{0,3}|ix|x)\b""")
 
     private val romanNumerals = listOf("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x")
 
@@ -65,7 +65,7 @@ object ChapterRecognition {
      * A number after this is the chapter number, even when every similar name has the same one.
      * Example: Oshi no Ko Chapter 5 Part 1 -R> 5a
      */
-    private val chapterPrefix = Regex("""(?:\b(?:ch|chap|chapter|ep|episode)\.? *|#)$""")
+    private val chapterPrefix = Regex("""(?:\b(?:ch|chap|chapter|cap|cap[ií]tulo|ep|episode)\.? *|#)$""")
 
     /**
      * Example: Bonus Chapter: Beach Episode

@@ -41,10 +41,14 @@ internal object CatalogueParser {
         )
     }
 
-    fun aniList(body: String, page: Int): CataloguePage {
+    fun aniList(body: String, page: Int, filter: CatalogueFilter): CataloguePage {
         val response = json.decodeFromString<AniListResponse>(body).data.page
+        // Couldn't be asked together with the tag of yaoi
+        val tag = filter.genre?.takeIf { filter.isYaoi && it.isAniListTag }?.aniList
         return CataloguePage(
-            entries = response.media.map(::entry),
+            entries = response.media
+                .filter { work -> tag == null || work.tags.any { it.name == tag } }
+                .map(::entry),
             nextPage = (page + 1).takeIf { response.pageInfo.hasNextPage },
         )
     }
@@ -116,6 +120,7 @@ internal object CatalogueParser {
         type != null &&
             nsfw != "black" &&
             genres.none { it.name in ADULT_GENRES } &&
+            (!filter.isYaoi || genres.any { it.name == "Boys Love" }) &&
             (filter.type == null || type == filter.type) &&
             (filter.genre == null || genres.any { it.name == filter.genre.myAnimeList }) &&
             (filter.status == null || status(status) == filter.status)
@@ -288,10 +293,14 @@ private class AniListMedia(
     val siteUrl: String? = null,
     val description: String? = null,
     val genres: List<String> = emptyList(),
+    val tags: List<AniListTag> = emptyList(),
     val countryOfOrigin: String? = null,
     val status: String? = null,
     val startDate: AniListDate? = null,
 )
+
+@Serializable
+private class AniListTag(val name: String)
 
 @Serializable
 private class AniListTitle(val romaji: String? = null, val english: String? = null)

@@ -2,6 +2,14 @@
 
 O texto de cada versão aparece na release do GitHub e na tela de atualização do app. O histórico do Mihon até a v0.21.3 está em `CHANGELOG-Mihon.md`.
 
+## 1.6.0
+- A tela do mangá no catálogo mostra os capítulos de todas as suas fontes numa lista só. Ao tocar em um, o app escolhe sozinho a melhor fonte que tem o capítulo e, se ela falhar, tenta as outras
+- Não é preciso salvar o mangá na biblioteca para ler, e o botão "Continuar" volta para onde você parou
+- "Ver as fontes" continua disponível para escolher a fonte à mão
+- A aba Descobrir agora se chama Mangás
+- Nova aba Yaoi, opcional, com o catálogo só de Boys Love: ative em Mais > Configurações > Aparência
+- Reconhece "Parte 1", "Parte 2" e "Temporada" nos nomes dos capítulos em português
+
 ## 1.5.0
 - Aba Descobrir: um catálogo só para procurar mangá, com as capas e as notas, em ordem de popularidade, dos mais bem avaliados ou, no AniList, do que está em alta
 - Ranking do MyAnimeList, do AniList, do Kitsu ou de todos juntos, com filtros de gênero, tipo e estado

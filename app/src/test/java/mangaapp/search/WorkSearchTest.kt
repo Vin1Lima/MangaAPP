@@ -252,11 +252,6 @@ class WorkSearchTest {
         awaitState { it.opened?.checked == 1 }.opened!!.work.title shouldBe "OUTRA OBRA"
         searched shouldBe listOf("Nome raro", "Outra obra")
         withTimeout(10_000) { workSearch.isFinding.first { !it } }
-
-        // There is a list to go back to only when the reader chose the work in it
-        workSearch.isOpenedByFind shouldBe true
-        workSearch.open(workSearch.state.value.works.first())
-        workSearch.isOpenedByFind shouldBe false
     }
 
     @Test
@@ -298,5 +293,49 @@ class WorkSearchTest {
         }
 
         withTimeout(20_000) { workSearch.state.first { it.opened != null } }.opened!!.work.title shouldBe "Outra obra"
+    }
+
+    @Test
+    fun `keeps waiting for a late source when there is no list to show meanwhile`() = run {
+        val late = FakeSource("Atrasada") { 3 }
+        workSearch.find(listOf("Outra obra"), waitForLateOnes = true) {
+            submit(it, found(FakeSource("A") { 0 }, "Nada a ver"), late to SearchItemResult.Loading)
+        }
+        delay(12_000)
+        workSearch.isFinding.value shouldBe true
+        submit("Outra obra", found(late, "Outra obra"))
+
+        awaitState { it.opened?.checked == 1 }.opened!!.work.title shouldBe "Outra obra"
+        withTimeout(10_000) { workSearch.isFinding.first { !it } }
+    }
+
+    @Test
+    fun `keeps the chapters of each source`() = run {
+        submit("obra", found(FakeSource("A") { 3 }, "Obra"))
+        workSearch.open(awaitState { it.works.size == 1 }.works.single())
+
+        val check = awaitState { it.opened?.checked == 1 }.opened!!.options.single().check as SourceCheck.Done
+        check.chapters.map { it.number } shouldBe listOf(1.0, 2.0, 3.0)
+        check.chapters.map { it.chapter.url } shouldBe listOf("/0", "/1", "/2")
+    }
+
+    @Test
+    fun `tries the next name after a slow search ends without the work`() = run {
+        val slow = List(8) { FakeSource("Lenta $it") { 1 } }
+        val source = FakeSource("A") { 3 }
+        val searched = mutableListOf<String>()
+        workSearch.find(listOf("Nome raro", "Outra obra"), waitForLateOnes = true) { name ->
+            searched += name
+            if (name == "Nome raro") {
+                submit(name, *slow.map { it to SearchItemResult.Loading }.toTypedArray())
+            } else {
+                submit(name, found(source, "Outra obra"))
+            }
+        }
+        delay(31_000)
+        searched shouldBe listOf("Nome raro")
+        submit("Nome raro", *slow.map { found(it, "Nada a ver") }.toTypedArray())
+
+        awaitState { it.opened?.checked == 1 }.opened!!.work.title shouldBe "Outra obra"
     }
 }

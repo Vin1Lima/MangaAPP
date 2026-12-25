@@ -19,6 +19,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,11 +46,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import mangaapp.discover.DiscoverTab
+import mangaapp.discover.YaoiTab
 import mihon.app.di.appGraph
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.pluralStringResource
+import tachiyomi.presentation.core.util.collectAsState
 
 object HomeScreen : Screen() {
 
@@ -63,17 +66,21 @@ object HomeScreen : Screen() {
     @Suppress("ConstPropertyName")
     private const val TabNavigatorKey = "HomeTabs"
 
-    private val TABS = listOf(
+    private fun tabs(showYaoi: Boolean) = listOfNotNull(
         LibraryTab,
         UpdatesTab,
         HistoryTab,
         DiscoverTab,
+        YaoiTab.takeIf { showYaoi },
         MoreTab,
     )
 
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
+        val context = LocalContext.current
+        val showYaoi by remember { context.appGraph.uiPreferences.showYaoiTab }.collectAsState()
+        val tabs = remember(showYaoi) { tabs(showYaoi) }
         TabNavigator(
             tab = LibraryTab,
             key = TabNavigatorKey,
@@ -107,7 +114,7 @@ object HomeScreen : Screen() {
                     ),
                     navigationItemVerticalArrangement = Arrangement.Center,
                     navigationItems = {
-                        TABS.fastForEach { NavigationSuiteItem(it, navigationSuiteType) }
+                        tabs.fastForEach { NavigationSuiteItem(it, navigationSuiteType, isCrowded = tabs.size > 5) }
                     },
                 ) {
                     AnimatedContent(
@@ -130,6 +137,10 @@ object HomeScreen : Screen() {
             val goToLibraryTab = { tabNavigator.current = LibraryTab }
 
             BackHandler(enabled = tabNavigator.current != LibraryTab, onBack = goToLibraryTab)
+
+            LaunchedEffect(tabs) {
+                if (tabNavigator.current !in tabs) goToLibraryTab()
+            }
 
             LaunchedEffect(Unit) {
                 launch {
@@ -164,6 +175,7 @@ object HomeScreen : Screen() {
     private fun NavigationSuiteItem(
         tab: eu.kanade.presentation.util.Tab,
         navigationSuiteType: NavigationSuiteType,
+        isCrowded: Boolean,
     ) {
         val tabNavigator = LocalTabNavigator.current
         val navigator = LocalNavigator.currentOrThrow
@@ -188,7 +200,7 @@ object HomeScreen : Screen() {
             label = {
                 Text(
                     text = tab.options.title,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = with(MaterialTheme.typography) { if (isCrowded) labelSmall else labelLarge },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

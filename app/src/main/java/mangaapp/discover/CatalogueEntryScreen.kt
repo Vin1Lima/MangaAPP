@@ -1,114 +1,219 @@
 package mangaapp.discover
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.repeatOnLifecycle
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Assisted
-import dev.zacsweers.metro.AssistedFactory
-import dev.zacsweers.metro.AssistedInject
-import dev.zacsweers.metro.ContributesIntoMap
-import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
-import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.util.Screen
+import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.GlobalSearchScreen
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
-import logcat.LogPriority
+import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
+import eu.kanade.tachiyomi.ui.manga.MangaScreen
+import eu.kanade.tachiyomi.ui.reader.ReaderActivity
+import eu.kanade.tachiyomi.util.system.toast
+import mangaapp.search.ReadOptionsScreen
+import mangaapp.search.ReadProgress
+import mangaapp.search.WorkChapter
 import mangaapp.search.normalizeTitle
-import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
-/** A work of the catalogue: what it is about, its score in each service and the way to the sources that have it. */
+/** A work of the catalogue: what it is about, its score in each service and its chapters, whatever source has them. */
 class CatalogueEntryScreen(private val initial: CatalogueEntry) : Screen() {
 
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
+        val context = LocalContext.current
         val uriHandler = LocalUriHandler.current
         val viewModel = assistedMetroViewModel<CatalogueEntryViewModel, CatalogueEntryViewModel.Factory> {
             create(initial)
         }
         val entry by viewModel.entry.collectAsStateWithLifecycle()
+        val found by viewModel.workSearch.state.collectAsStateWithLifecycle()
+        val search by viewModel.state.collectAsStateWithLifecycle()
+        val chapters by viewModel.chapters.collectAsStateWithLifecycle()
+        val isFinding by viewModel.workSearch.isFinding.collectAsStateWithLifecycle()
+        val isPreparing by viewModel.isPreparing.collectAsStateWithLifecycle()
+        val openingChapter by viewModel.openingChapter.collectAsStateWithLifecycle()
+        var showSources by rememberSaveable { mutableStateOf(false) }
+        var isOldestFirst by rememberSaveable { mutableStateOf(false) }
+        val listState = rememberLazyListState()
+
+        // Android doesn't let the reader open while the app is in the background
+        val lifecycleOwner = LocalLifecycleOwner.current
+        LaunchedEffect(lifecycleOwner) {
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.eventFlow.collect { event ->
+                    when (event) {
+                        is CatalogueEntryViewModel.Event.OpenReader ->
+                            context.startActivity(ReaderActivity.newIntent(context, event.mangaId, event.chapterId))
+                        CatalogueEntryViewModel.Event.ChapterUnavailable ->
+                            context.toast(MR.strings.catalogue_chapter_unavailable)
+                    }
+                }
+            }
+        }
+
+        val opened = found.opened
+        if (showSources && opened != null) {
+            ReadOptionsScreen(
+                opened = opened,
+                favorites = found.favorites,
+                navigateUp = { showSources = false },
+                onClickOption = { navigator.push(MangaScreen(it.id, true)) },
+                onSearchOtherNames = viewModel.workSearch::searchOtherNames,
+            )
+            return
+        }
 
         Scaffold(
             topBar = { AppBar(title = entry.title, navigateUp = navigator::pop, scrollBehavior = it) },
         ) { contentPadding ->
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(contentPadding)
-                    .padding(MaterialTheme.padding.medium),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium),
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)) {
-                    MangaCover.Book(data = entry.coverUrl, modifier = Modifier.width(120.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall)) {
-                        Text(entry.title, style = MaterialTheme.typography.titleLarge)
-                        entry.names.find {
-                            normalizeTitle(it) != normalizeTitle(entry.title)
-                        }?.let { SecondaryText(it) }
-                        SecondaryText(
-                            listOfNotNull(
-                                entry.type?.let { stringResource(it.label) },
-                                entry.year?.toString(),
-                                entry.status?.let { stringResource(it.label) },
-                            ).joinToString(" · "),
-                        )
+            LazyColumn(state = listState, contentPadding = contentPadding) {
+                item(key = "details") {
+                    Column(
+                        modifier = Modifier.padding(MaterialTheme.padding.medium),
+                        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium),
+                    ) {
+                        Header(entry)
+                        chapters.next?.let {
+                            ReadButton(it, chapters.progress, openingChapter) { viewModel.open(it) }
+                        }
+                        Scores(entry)
+                        Genres(entry)
+                        entry.synopsis?.let { Synopsis(it) }
+                        TextButton(onClick = { uriHandler.openUri(entry.url) }) {
+                            Text(stringResource(MR.strings.discover_open_site, entry.service.siteName))
+                        }
                     }
                 }
-                Button(
-                    onClick = { navigator.push(GlobalSearchScreen(workNames = entry.names)) },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(MR.strings.read_options_title))
-                }
-                Scores(entry)
-                if (entry.genres.isNotEmpty()) {
-                    val genres = entry.genres.map { name ->
-                        Genre.entries.find { it.myAnimeList.equals(name, ignoreCase = true) }
-                            ?.let { stringResource(it.label) }
-                            ?: name
-                    }
-                    SecondaryText(genres.joinToString(" · "))
-                }
-                entry.synopsis?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                TextButton(onClick = { uriHandler.openUri(entry.url) }) {
-                    Text(stringResource(MR.strings.discover_open_site, entry.service.siteName))
-                }
+                catalogueChapters(
+                    chapters = chapters,
+                    opened = opened,
+                    isSearching = isPreparing || isFinding || search.isSearching,
+                    failedSources = search.items.count { it.value is SearchItemResult.Error },
+                    openingChapter = openingChapter,
+                    isOldestFirst = isOldestFirst,
+                    onReverse = { isOldestFirst = !isOldestFirst },
+                    onClickChapter = viewModel::open,
+                    onClickSources = {
+                        viewModel.cancelOpening()
+                        showSources = true
+                    },
+                    onClickSearch = {
+                        viewModel.cancelOpening()
+                        navigator.push(GlobalSearchScreen(entry.title))
+                    },
+                    onRetry = viewModel::retry,
+                )
             }
         }
     }
+}
+
+@Composable
+private fun Header(entry: CatalogueEntry) {
+    Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)) {
+        MangaCover.Book(data = entry.coverUrl, modifier = Modifier.width(120.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall)) {
+            Text(entry.title, style = MaterialTheme.typography.titleLarge)
+            entry.names.find {
+                normalizeTitle(it) != normalizeTitle(entry.title)
+            }?.let { SecondaryText(it) }
+            SecondaryText(
+                listOfNotNull(
+                    entry.type?.let { stringResource(it.label) },
+                    entry.year?.toString(),
+                    entry.status?.let { stringResource(it.label) },
+                ).joinToString(" · "),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReadButton(chapter: WorkChapter, progress: ReadProgress, openingChapter: String?, onClick: () -> Unit) {
+    val hasStarted = progress.read.isNotEmpty() || progress.started.isNotEmpty()
+    Button(onClick = onClick, enabled = openingChapter == null, modifier = Modifier.fillMaxWidth()) {
+        if (openingChapter == chapter.key) {
+            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        } else {
+            val number = chapter.number?.let(::formatChapterNumber)
+            Text(
+                when {
+                    number == null -> stringResource(
+                        if (hasStarted) MR.strings.action_resume else MR.strings.action_start,
+                    )
+                    hasStarted -> stringResource(MR.strings.catalogue_continue_chapter, number)
+                    else -> stringResource(MR.strings.catalogue_read_chapter, number)
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun Genres(entry: CatalogueEntry) {
+    if (entry.genres.isEmpty()) return
+    val genres = entry.genres.map { name ->
+        Genre.entries.find { it.myAnimeList.equals(name, ignoreCase = true) }
+            ?.let { stringResource(it.label) }
+            ?: name
+    }
+    SecondaryText(genres.joinToString(" · "))
+}
+
+/** Only the beginning until it is tapped, since the chapters are below it. */
+@Composable
+private fun Synopsis(text: String) {
+    var isExpanded by rememberSaveable { mutableStateOf(false) }
+    Text(
+        text = text,
+        modifier = Modifier
+            .clickable { isExpanded = !isExpanded }
+            .animateContentSize(),
+        style = MaterialTheme.typography.bodyMedium,
+        maxLines = if (isExpanded) Int.MAX_VALUE else 4,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable
@@ -144,42 +249,12 @@ private fun Scores(entry: CatalogueEntry) {
 }
 
 @Composable
-private fun SecondaryText(text: String) {
+internal fun SecondaryText(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-}
-
-@AssistedInject
-class CatalogueEntryViewModel(
-    @Assisted initial: CatalogueEntry,
-    repository: CatalogueRepository,
-) : ViewModel() {
-
-    @AssistedFactory
-    @ManualViewModelAssistedFactoryKey
-    @ContributesIntoMap(AppScope::class)
-    interface Factory : ManualViewModelAssistedFactory {
-        fun create(initial: CatalogueEntry): CatalogueEntryViewModel
-    }
-
-    val entry: StateFlow<CatalogueEntry>
-        field = MutableStateFlow(initial)
-
-    init {
-        viewModelScope.launch {
-            try {
-                repository.lookup(initial)?.let { entry.value = initial.completedWith(it) }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // What the service said is enough to go on
-                logcat(LogPriority.WARN, e)
-            }
-        }
-    }
 }
 
 /** Adds what [other], the same work in another service, knows and this one doesn't. */

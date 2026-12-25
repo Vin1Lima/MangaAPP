@@ -324,7 +324,7 @@ private fun FilterSheet(filter: CatalogueFilter, onChangeFilter: (CatalogueFilte
                 style = MaterialTheme.typography.titleLarge,
             )
             TextButton(
-                onClick = { onChangeFilter(CatalogueFilter(filter.service, filter.order)) },
+                onClick = { onChangeFilter(filter.cleared()) },
                 enabled = filter.count > 0,
             ) {
                 Text(stringResource(MR.strings.action_reset))

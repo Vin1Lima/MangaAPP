@@ -46,7 +46,7 @@ class DiscoverViewModelTest {
 
     @Test
     fun `scrolling brings the next page`() = runTest(dispatcher) {
-        val viewModel = DiscoverViewModel(repository)
+        val viewModel = DiscoverViewModel(CatalogueFilter(), repository)
         advanceUntilIdle()
         viewModel.loadMore()
         advanceUntilIdle()
@@ -58,7 +58,7 @@ class DiscoverViewModelTest {
     @Test
     fun `only the reader keeps looking when there are few matches`() = runTest(dispatcher) {
         answer = { _, page -> page(page, size = 2) }
-        val viewModel = DiscoverViewModel(repository)
+        val viewModel = DiscoverViewModel(CatalogueFilter(), repository)
         advanceUntilIdle()
         viewModel.loadMore()
         advanceUntilIdle()
@@ -74,7 +74,7 @@ class DiscoverViewModelTest {
 
     @Test
     fun `filters chosen in a row make a single request`() = runTest(dispatcher) {
-        val viewModel = DiscoverViewModel(repository)
+        val viewModel = DiscoverViewModel(CatalogueFilter(), repository)
         advanceUntilIdle()
         asked.clear()
         viewModel.setFilter(CatalogueFilter(genre = Genre.Action))
@@ -95,7 +95,7 @@ class DiscoverViewModelTest {
             }
             page(page, size = 30)
         }
-        val viewModel = DiscoverViewModel(repository)
+        val viewModel = DiscoverViewModel(CatalogueFilter(), repository)
         testScheduler.runCurrent()
         viewModel.setFilter(CatalogueFilter(genre = Genre.Action))
         failure.complete(Unit)

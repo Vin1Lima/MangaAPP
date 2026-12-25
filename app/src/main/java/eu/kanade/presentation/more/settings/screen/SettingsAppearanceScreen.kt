@@ -44,6 +44,7 @@ object SettingsAppearanceScreen : SearchableSettings {
 
         return listOf(
             getThemeGroup(uiPreferences = uiPreferences),
+            getTabsGroup(uiPreferences = uiPreferences),
             getDisplayGroup(uiPreferences = uiPreferences),
         )
     }
@@ -97,6 +98,18 @@ object SettingsAppearanceScreen : SearchableSettings {
             ),
         )
     }
+
+    @Composable
+    private fun getTabsGroup(uiPreferences: UiPreferences) = Preference.PreferenceGroup(
+        title = stringResource(MR.strings.pref_category_tabs),
+        preferenceItems = listOf(
+            Preference.PreferenceItem.SwitchPreference(
+                preference = uiPreferences.showYaoiTab,
+                title = stringResource(MR.strings.pref_show_yaoi_tab),
+                subtitle = stringResource(MR.strings.pref_show_yaoi_tab_summary),
+            ),
+        ),
+    )
 
     @Composable
     private fun getDisplayGroup(

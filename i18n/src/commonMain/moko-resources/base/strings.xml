@@ -1112,7 +1112,7 @@
     <string name="ext_pack_unavailable">Couldn\'t open the extension store. Check your connection and try again.</string>
     <string name="ext_pack_hide">Hide</string>
     <string name="crash_screen_description_logs">%s ran into an unexpected error. Save the crash logs and send them to whoever gave you the app.</string>
-    <string name="onboarding_guides_mangadex">New to %s? MangaDex is ready to use: open the Discover tab and pick a manga.</string>
+    <string name="onboarding_guides_mangadex">New to %s? MangaDex is ready to use: open the Manga tab and pick a manga.</string>
     <string name="search_by_manga">By manga</string>
     <string name="read_options_title">Where to read</string>
     <string name="read_options_checking">Rating %1$d of %2$d sources…</string>
@@ -1128,7 +1128,11 @@
     <string name="read_options_searching">Searching by other names: %1$d of %2$d sources…</string>
     <string name="read_options_searched">Finished searching by other names.</string>
     <string name="read_options_shared_title">More than one work has this title. Check the cover before reading.</string>
-    <string name="label_discover">Discover</string>
+    <string name="label_discover">Manga</string>
+    <string name="label_yaoi">Yaoi</string>
+    <string name="pref_category_tabs">Tabs</string>
+    <string name="pref_show_yaoi_tab">Yaoi tab</string>
+    <string name="pref_show_yaoi_tab_summary">Shows a tab with nothing but yaoi (Boys' Love), without the adult ones</string>
     <string name="label_sources_and_extensions">Sources and extensions</string>
     <string name="discover_search">Search manga</string>
     <string name="discover_all_services">All</string>
@@ -1144,6 +1148,15 @@
     <string name="discover_credit">Data: %s</string>
     <string name="discover_credit_all">Data: MangaBaka, which gathers MyAnimeList, AniList, Kitsu and others</string>
     <string name="discover_open_site">Open in %s</string>
+    <string name="catalogue_automatic_source">The app picks the best source when you open a chapter</string>
+    <string name="catalogue_choose_source">See the sources</string>
+    <string name="catalogue_not_found">None of your sources has this manga by this name.</string>
+    <string name="catalogue_search_by_name">Search by another name</string>
+    <string name="catalogue_chapter_unavailable">No source could open this chapter right now</string>
+    <string name="catalogue_read_chapter">Read chapter %s</string>
+    <string name="catalogue_continue_chapter">Continue at chapter %s</string>
+    <string name="catalogue_chapter_read">Read</string>
+    <string name="catalogue_reverse_order">Reverse the order</string>
     <string name="discover_keep_looking">Keep looking</string>
     <string name="read_options_finding">Looking in the sources…</string>
     <string name="genre_action">Action</string>

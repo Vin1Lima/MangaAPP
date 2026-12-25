@@ -241,6 +241,17 @@ class ChapterRecognitionTest {
     }
 
     @Test
+    fun `Parts and seasons in Portuguese`() {
+        assertNumbers("Capítulo 10 - Parte 2" to ChapterNumbering(null, "10b"))
+        assertNumbers("Temporada 2 Capítulo 7" to ChapterNumbering("2", "7"))
+        assertNumbers(
+            "Capítulo 5 Parte 3" to ChapterNumbering(null, "5c"),
+            "Capítulo 5 Parte 2" to ChapterNumbering(null, "5b"),
+            "Capítulo 5 Parte 1" to ChapterNumbering(null, "5a"),
+        )
+    }
+
+    @Test
     fun `Parts are letters`() {
         assertNumbers("Chapter 1.5 Part I" to ChapterNumbering(null, "1.5a"))
         assertNumbers("Chapter 1.5 Part II" to ChapterNumbering(null, "1.5b"))

@@ -50,6 +50,7 @@ enum class WorkType(val id: String, val country: String) {
 
 enum class WorkStatus { Ongoing, Completed }
 
+/** @param isYaoi only works of romance between men. A part of the catalogue, and not one of the choices of the reader. */
 @Immutable
 data class CatalogueFilter(
     val service: RankingService = RankingService.MangaBaka,
@@ -57,9 +58,13 @@ data class CatalogueFilter(
     val genre: Genre? = null,
     val type: WorkType? = null,
     val status: WorkStatus? = null,
+    val isYaoi: Boolean = false,
 ) {
     /** How many were chosen besides the service and the order. */
     val count: Int = listOfNotNull(genre, type, status).size
+
+    /** Without what [count] counts. */
+    fun cleared(): CatalogueFilter = copy(genre = null, type = null, status = null)
 
     fun with(service: RankingService): CatalogueFilter =
         copy(service = service, order = order.takeIf { it in service.orders } ?: CatalogueOrder.Popular)

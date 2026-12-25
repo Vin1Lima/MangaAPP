@@ -135,23 +135,6 @@ private fun WorkItem(work: Work, isInLibrary: Boolean, onClick: () -> Unit, modi
     }
 }
 
-/** While no source has the manga yet. */
-@Composable
-fun FindingWorkScreen(title: String, navigateUp: () -> Unit) {
-    Scaffold(
-        topBar = { scrollBehavior ->
-            AppBar(
-                title = title,
-                subtitle = stringResource(MR.strings.read_options_finding),
-                navigateUp = navigateUp,
-                scrollBehavior = scrollBehavior,
-            )
-        },
-    ) { contentPadding ->
-        LoadingScreen(Modifier.padding(contentPadding))
-    }
-}
-
 /** Where the opened manga can be read, the best source first. */
 @Composable
 fun ReadOptionsScreen(

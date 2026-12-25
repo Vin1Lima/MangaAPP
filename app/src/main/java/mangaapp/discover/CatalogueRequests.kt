@@ -60,13 +60,23 @@ internal object CatalogueRequests {
             }
             // "erotica" is not on the list because it also covers works like Berserk
             addQueryParameter("not_content_rating", "pornographic")
+            if (filter.isYaoi) {
+                addQueryParameter("genre", "boys_love")
+                // There it does tell the explicit ones apart
+                addQueryParameter("not_content_rating", "erotica")
+            }
             listOf("hentai", "lolicon", "shotacon", "adult", "smut", "erotica")
                 .forEach { addQueryParameter("genre_not", it) }
         }.build()
 
     fun myAnimeList(filter: CatalogueFilter, page: Int): HttpUrl {
         // The app does the filtering, so it needs more to choose from
-        val limit = if (filter.count > 0) 300 else 60
+        val limit = when {
+            // Few of the works there, and the most it accepts
+            filter.isYaoi -> 500
+            filter.count > 0 -> 300
+            else -> 60
+        }
         return "https://api.myanimelist.net/v2/manga/ranking".toHttpUrl().newBuilder().apply {
             addQueryParameter(
                 "ranking_type",
@@ -95,7 +105,18 @@ internal object CatalogueRequests {
                     },
                 )
             }
-            filter.genre?.let { put(if (it.isAniListTag) "tag" else "genre", it.aniList) }
+            if (filter.isYaoi) {
+                put("tag", "Boys' Love")
+                // From 0 to 100. Below this it's only a detail of the story.
+                put("minimumTagRank", 70)
+            }
+            filter.genre?.let {
+                when {
+                    !it.isAniListTag -> put("genre", it.aniList)
+                    // It takes a single tag, so the app looks for the other one
+                    !filter.isYaoi -> put("tag", it.aniList)
+                }
+            }
             filter.type?.let { put("country", it.country) }
             filter.status?.let { put("status", if (it == WorkStatus.Ongoing) "RELEASING" else "FINISHED") }
         }
@@ -107,7 +128,9 @@ internal object CatalogueRequests {
             addQueryParameter("page[limit]", KITSU_PAGE.toString())
             addQueryParameter("page[offset]", ((page - 1) * KITSU_PAGE).toString())
             addQueryParameter("filter[subtype]", filter.type?.id ?: WorkType.entries.joinToString(",") { it.id })
-            filter.genre?.let { addQueryParameter("filter[categories]", it.kitsu) }
+            // Its "yaoi" is mostly explicit works, often rated as if they weren't
+            val categories = listOfNotNull("shounen-ai".takeIf { filter.isYaoi }, filter.genre?.kitsu)
+            if (categories.isNotEmpty()) addQueryParameter("filter[categories]", categories.joinToString(","))
             filter.status?.let {
                 addQueryParameter("filter[status]", if (it == WorkStatus.Ongoing) "current" else "finished")
             }
@@ -128,11 +151,12 @@ internal object CatalogueRequests {
 
     private val ANILIST_QUERY = """
         query (${'$'}page: Int, ${'$'}sort: [MediaSort], ${'$'}genre: String, ${'$'}tag: String,
-               ${'$'}country: CountryCode, ${'$'}status: MediaStatus) {
+               ${'$'}country: CountryCode, ${'$'}status: MediaStatus, ${'$'}minimumTagRank: Int) {
           Page(page: ${'$'}page, perPage: 50) {
             pageInfo { hasNextPage }
             media(type: MANGA, isAdult: false, format_in: [MANGA, ONE_SHOT], sort: ${'$'}sort,
-                  genre: ${'$'}genre, tag: ${'$'}tag, countryOfOrigin: ${'$'}country, status: ${'$'}status) {
+                  genre: ${'$'}genre, tag: ${'$'}tag, minimumTagRank: ${'$'}minimumTagRank,
+                  countryOfOrigin: ${'$'}country, status: ${'$'}status) {
               id
               title { romaji english }
               coverImage { large }
@@ -140,6 +164,7 @@ internal object CatalogueRequests {
               siteUrl
               description(asHtml: false)
               genres
+              tags { name }
               countryOfOrigin
               status
               startDate { year }

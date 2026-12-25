@@ -22,7 +22,7 @@ class CatalogueRepository(network: NetworkHelper) {
         .build()
 
     /**
-     * MyAnimeList can't filter, so this asks for more until there are [MIN_ENTRIES] matches, but gives up after a few
+     * MyAnimeList can't filter and AniList not by everything, so this asks for more until there are [MIN_ENTRIES] matches, but gives up after a few
      * requests. What was found before a failure is kept, and the next page is the one that failed.
      */
     suspend fun page(filter: CatalogueFilter, page: Int): CataloguePage = withContext(Dispatchers.IO) {
@@ -52,7 +52,7 @@ class CatalogueRepository(network: NetworkHelper) {
         return when (filter.service) {
             RankingService.MangaBaka -> CatalogueParser.mangaBaka(body, page)
             RankingService.MyAnimeList -> CatalogueParser.myAnimeList(body, page, filter)
-            RankingService.AniList -> CatalogueParser.aniList(body, page)
+            RankingService.AniList -> CatalogueParser.aniList(body, page, filter)
             RankingService.Kitsu -> CatalogueParser.kitsu(body, page)
         }
     }

@@ -4,6 +4,7 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
+import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.model.StubSource
 import kotlin.time.Duration.Companion.seconds
@@ -29,6 +30,20 @@ class SourceRatingTest {
 
         rated.names() shouldContainExactly listOf("Completa", "Metade")
         rated.last().reasons shouldContain RatingReason.Behind(50)
+    }
+
+    @Test
+    fun `notices numbers that start over`() {
+        fun chapter(name: String, group: String? = null) = Chapter.create().copy(name = name, scanlator = group)
+        val seasons = (1..2).flatMap { season -> List(10) { chapter("T$season C${it + 1}") } }
+        val groups = listOf("A", "B").flatMap { group -> List(10) { chapter("$group ${it + 1}", group) } }
+        val numbers = List(20) { it % 10 + 1.0 }
+
+        hasNumbersStartingOver(seasons, numbers) shouldBe true
+        hasNumbersStartingOver(groups, numbers) shouldBe false
+        hasNumbersStartingOver(seasons, List(20) { it + 1.0 }) shouldBe false
+        // Only a chapter posted again
+        hasNumbersStartingOver(seasons, List(20) { (it + 1.0).coerceAtMost(19.0) }) shouldBe false
     }
 
     @Test

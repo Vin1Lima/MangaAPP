@@ -24,7 +24,6 @@ import tachiyomi.domain.source.service.SourceManager
 class GlobalSearchViewModel(
     @Assisted initialQuery: String,
     @Assisted initialExtensionFilter: String?,
-    @Assisted workNames: List<String>,
     sourcePreferences: SourcePreferences,
     sourceManager: SourceManager,
     extensionManager: ExtensionManager,
@@ -49,7 +48,6 @@ class GlobalSearchViewModel(
         fun create(
             initialQuery: String,
             initialExtensionFilter: String?,
-            workNames: List<String>,
         ): GlobalSearchViewModel
     }
 
@@ -73,10 +71,6 @@ class GlobalSearchViewModel(
     init {
         extensionFilter = initialExtensionFilter
         if (initialQuery.isNotBlank() || !initialExtensionFilter.isNullOrBlank()) {
-            search()
-        }
-        workSearch?.find(workNames) { name ->
-            updateSearchQuery(name)
             search()
         }
     }

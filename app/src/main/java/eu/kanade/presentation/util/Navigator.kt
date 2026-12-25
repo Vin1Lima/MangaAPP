@@ -60,6 +60,9 @@ fun ScreenTransition(
     modifier: Modifier = Modifier,
     content: ScreenTransitionContent = { it.Content() },
 ) {
+    // Before the content, since the last one added is the first to be asked and screens may have their own
+    BackHandler(enabled = navigator.canPop, onBack = navigator::pop)
+
     AnimatedContent(
         targetState = navigator.lastItem,
         transitionSpec = transition,
@@ -70,6 +73,4 @@ fun ScreenTransition(
             content(screen)
         }
     }
-
-    BackHandler(enabled = navigator.canPop, onBack = navigator::pop)
 }

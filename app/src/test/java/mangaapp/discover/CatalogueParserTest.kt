@@ -89,6 +89,7 @@ class CatalogueParserTest {
               "genres":["Action"],"countryOfOrigin":"JP","status":"RELEASING","startDate":{"year":1997}}]}}}
             """,
             page = 3,
+            filter = CatalogueFilter(RankingService.AniList),
         )
 
         page.nextPage shouldBe 4
@@ -139,5 +140,35 @@ class CatalogueParserTest {
         entry.genres shouldContainExactly listOf("Action")
         entry.allScores() shouldContainExactly listOf(ServiceScore("MyAnimeList", 9.46), ServiceScore("Kitsu", 8.4))
         CatalogueParser.mangaBakaLookup("""{"data":{"series":[]}}""") shouldBe null
+    }
+
+    @Test
+    fun `MyAnimeList only has yaoi when asked, without the explicit ones`() {
+        fun node(title: String, vararg genres: String) = """{"node":{"id":${title.hashCode()},"title":"$title",
+            "media_type":"manga","nsfw":"gray","genres":[${genres.joinToString { """{"id":1,"name":"$it"}""" }}]}}"""
+        val nodes = listOf(
+            node("Given", "Boys Love", "Drama"),
+            node("Ten Count", "Boys Love", "Erotica"),
+            node("Berserk", "Action"),
+        )
+        val body = """{"data":[${nodes.joinToString()}],"paging":{}}"""
+
+        CatalogueParser.myAnimeList(body, 1, CatalogueFilter(isYaoi = true)).entries.map { it.title } shouldBe
+            listOf("Given")
+        CatalogueParser.myAnimeList(body, 1, CatalogueFilter()).entries.map { it.title } shouldBe
+            listOf("Given", "Berserk")
+    }
+
+    @Test
+    fun `AniList leaves the demographics of yaoi to the app`() {
+        fun media(id: Int, tag: String) =
+            """{"id":$id,"title":{"romaji":"Obra $id"},"tags":[{"name":"Boys' Love"},{"name":"$tag"}]}"""
+        val body = """{"data":{"Page":{"pageInfo":{"hasNextPage":false},
+            "media":[${media(1, "Seinen")},${media(2, "Josei")}]}}}"""
+        fun ids(filter: CatalogueFilter) = CatalogueParser.aniList(body, 1, filter).entries.map { it.id }
+
+        ids(CatalogueFilter(genre = Genre.Seinen, isYaoi = true)) shouldBe listOf("1")
+        ids(CatalogueFilter(genre = Genre.Drama, isYaoi = true)) shouldBe listOf("1", "2")
+        ids(CatalogueFilter(genre = Genre.Seinen)) shouldBe listOf("1", "2")
     }
 }

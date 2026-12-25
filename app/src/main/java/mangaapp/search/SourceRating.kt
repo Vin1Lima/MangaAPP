@@ -1,6 +1,7 @@
 package mangaapp.search
 
 import androidx.compose.runtime.Immutable
+import tachiyomi.domain.chapter.model.Chapter
 import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.time.Duration
@@ -16,12 +17,14 @@ sealed interface SourceCheck {
      * @param chapterCount chapters with different whole numbers, so split or repeated chapters don't count twice.
      * @param newestChapter null when the chapters aren't numbered.
      * @param isNewestConfirmed whether the source also has the chapters right before the newest one.
+     * @param chapters in the order of the source.
      */
     data class Done(
         val chapterCount: Int,
         val newestChapter: Double?,
         val responseTime: Duration,
         val isNewestConfirmed: Boolean = false,
+        val chapters: List<FoundChapter> = emptyList(),
     ) : SourceCheck
 }
 
@@ -123,11 +126,10 @@ private fun rate(
         behind == null -> FRESHNESS_POINTS / 2
         else -> (FRESHNESS_POINTS - behind).coerceAtLeast(0.0)
     }
-    val languagePoints = when {
-        traits.isLocal -> 20
-        traits.lang.substringBefore('-') == language -> 20
-        traits.lang.substringBefore('-') == "pt" -> 15
-        traits.lang == "all" -> 10
+    val languagePoints = when (if (traits.isLocal) 0 else languageRank(traits.lang, language)) {
+        0 -> 20
+        1 -> 15
+        2 -> 10
         else -> 0
     }
     val speedPoints = when {
@@ -152,6 +154,14 @@ private fun rate(
     )
 }
 
+/** The lower, the better to read for someone who speaks [language]. */
+internal fun languageRank(lang: String, language: String): Int = when {
+    lang.substringBefore('-') == language -> 0
+    lang.substringBefore('-') == "pt" -> 1
+    lang == "all" -> 2
+    else -> 3
+}
+
 private const val CHAPTER_POINTS = 40.0
 private const val FRESHNESS_POINTS = 20.0
 private val FAST = 4.seconds
@@ -172,6 +182,17 @@ fun chaptersFound(numbers: List<Double>, responseTime: Duration): SourceCheck.Do
         isNewestConfirmed = newest != null &&
             known.filter { it >= newest - RECENT_CHAPTERS }.distinctBy(::floor).size >= 3,
     )
+}
+
+/**
+ * Whether many chapters share their numbers with others of the same group, like the ones of a season that starts again
+ * from 1. Then the numbers don't tell which chapter it is.
+ */
+internal fun hasNumbersStartingOver(chapters: List<Chapter>, numbers: List<Double>): Boolean {
+    val known = chapters.zip(numbers).filter { (_, number) -> number >= 0 }
+    val repeated = known.groupBy { (chapter, number) -> chapter.scanlator to number }
+        .count { (_, same) -> same.distinctBy { (chapter, _) -> chapter.name }.size > 1 }
+    return repeated >= 3 && repeated * 5 >= known.distinctBy { (_, number) -> number }.size
 }
 
 /** How many times each chapter may be listed: by several groups or split in parts. */

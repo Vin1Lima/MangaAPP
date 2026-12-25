@@ -73,4 +73,32 @@ class CatalogueRequestsTest {
         trending.with(RankingService.Kitsu) shouldBe
             CatalogueFilter(RankingService.Kitsu, CatalogueOrder.Popular, Genre.Action)
     }
+
+    @Test
+    fun `yaoi adds to the other filters`() {
+        val yaoi = filtered.copy(isYaoi = true)
+
+        CatalogueRequests.mangaBaka(yaoi, 1).run {
+            queryParameterValues("genre").toSet() shouldBe setOf("boys_love", "sci-fi")
+            queryParameterValues("not_content_rating") shouldContainExactly listOf("pornographic", "erotica")
+        }
+        CatalogueRequests.kitsu(yaoi, 1).queryParameter("filter[categories]") shouldBe "shounen-ai,science-fiction"
+        CatalogueRequests.kitsu(CatalogueFilter(), 1).queryParameter("filter[categories]") shouldBe null
+
+        fun variables(filter: CatalogueFilter) =
+            Json.parseToJsonElement(CatalogueRequests.aniList(filter, 1)).jsonObject["variables"]!!.jsonObject
+        variables(yaoi).run {
+            this["tag"]!!.jsonPrimitive.content shouldBe "Boys' Love"
+            this["genre"]!!.jsonPrimitive.content shouldBe "Sci-Fi"
+        }
+        variables(yaoi.copy(genre = Genre.Seinen))["tag"]!!.jsonPrimitive.content shouldBe "Boys' Love"
+    }
+
+    @Test
+    fun `clearing the filters stays in the same part of the catalogue`() {
+        val yaoi = filtered.copy(service = RankingService.Kitsu, isYaoi = true)
+
+        yaoi.cleared() shouldBe CatalogueFilter(RankingService.Kitsu, CatalogueOrder.TopRated, isYaoi = true)
+        yaoi.with(RankingService.AniList).isYaoi shouldBe true
+    }
 }
