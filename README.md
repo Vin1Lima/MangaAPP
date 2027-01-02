@@ -3,7 +3,7 @@
 Leitor de mangá para Android 8 ou mais novo, em português, baseado no [Mihon](https://github.com/mihonapp/mihon), o sucessor do Tachiyomi.
 
 <p>
-  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.11.0/MangaAPP-1.11.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
+  <a href="https://github.com/Vin1Lima/MangaAPP/releases/download/v1.12.0/MangaAPP-1.12.0.apk"><img src="docs/botoes/android.svg" width="260" height="72" alt="Baixar para Android"></a>
 </p>
 
 Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. As outras versões ficam em [Releases](https://github.com/Vin1Lima/MangaAPP/releases).
@@ -16,7 +16,7 @@ Toque no botão pelo celular, abra o arquivo baixado e permita a instalação. A
 - MangaDex embutido, em português (Brasil) e inglês (ative o inglês em Mais > Fontes e extensões > Filtrar)
 - MANGA Plus em português: o catálogo aparece no app e os capítulos abrem no leitor oficial do site
 - NamiComi em português: quadrinhos publicados pelos próprios criadores, também lidos no site oficial
-- Coração nas capas e na tela da obra, que salva na Biblioteca sem escolher fonte
+- Coração nas capas e na tela da obra, que salva na Biblioteca sem escolher fonte e avisa quando sai capítulo novo
 - Biblioteca com categorias, histórico e contador de capítulos não lidos
 - Leitor nas duas direções e em rolagem contínua, que abre sozinha em manhwa, manhua e webtoon. Nos outros mangás, o botão "Ler como manhwa" troca com um toque
 - Downloads para ler sem internet e arquivos locais (CBZ, ZIP, EPUB)
